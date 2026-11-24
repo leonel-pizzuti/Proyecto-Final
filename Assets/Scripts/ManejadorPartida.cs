@@ -1,10 +1,14 @@
+using System.Collections.Generic;
+
 public class ManejadorPartida
 {
-    private Grilla grilla;
+    private readonly List<Enemigo> enemigos;
 
-    public ManejadorPartida(Grilla grilla)
+    public void Actualizar(float deltaTiempo)
     {
-        this.grilla = grilla;
+        foreach (Enemigo enemigo in enemigos)
+        {
+            enemigo.ActualizarPosicion(deltaTiempo);
+        }
     }
-
 }
