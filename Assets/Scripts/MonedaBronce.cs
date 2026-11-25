@@ -9,8 +9,4 @@ public class MonedaBronce : Moneda
     {
         this.celda = celda;
     }
-
-    public override void Colisionar(Entidad entidad)
-    {
-    }
 }

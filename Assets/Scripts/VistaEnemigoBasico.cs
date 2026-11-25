@@ -13,4 +13,9 @@ public class VistaEnemigoBasico : VistaEntidadEnemigo
     {
         transformEnemigo.position = new Vector3(posicion.X, 0.5f, posicion.Y);
     }
+
+    public override void Destruir()
+    {
+        Object.Destroy(transformEnemigo.gameObject);
+    }
 }

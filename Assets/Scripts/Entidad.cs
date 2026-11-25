@@ -4,6 +4,19 @@ public abstract class Entidad
 
     public abstract void Colisionar(Entidad entidad);
 
+    public virtual void RecibirDanio(int cantidad)
+    {
+    }
+
+    public virtual void RecibirMoneda(Moneda moneda)
+    {
+    }
+
+    public virtual bool PuedeRecolectarMonedas
+    {
+        get { return false; }
+    }
+
     public virtual bool PuedeMoverseA(Celda celda)
     {
         return true;

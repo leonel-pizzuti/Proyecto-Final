@@ -13,6 +13,11 @@ public class PresentadorJugador : PresentadorEntidad
         return jugador.celda.posicion;
     }
 
+    public int ObtenerDinero()
+    {
+        return jugador.Dinero;
+    }
+
     public bool MoverArriba()
     {
         return controladorEntidades.MoverEntidad(jugador, Direccion.Arriba);

@@ -9,6 +9,11 @@ public class ManejadorPartida
         enemigos.Add(enemigo);
     }
 
+    public void RemoverEnemigo(Enemigo enemigo)
+    {
+        enemigos.Remove(enemigo);
+    }
+
     public void Actualizar(float deltaTiempo)
     {
         foreach (Enemigo enemigo in enemigos)

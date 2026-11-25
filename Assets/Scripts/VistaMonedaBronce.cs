@@ -21,4 +21,9 @@ public class VistaMonedaBronce : VistaMoneda
     {
         transformMoneda.position = new Vector3(posicion.X, 0.1f, posicion.Y);
     }
+
+    public override void Destruir()
+    {
+        Object.Destroy(transformMoneda.gameObject);
+    }
 }

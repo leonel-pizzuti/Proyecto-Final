@@ -21,6 +21,11 @@ public class Celda
         return entidades.Contains(entidad);
     }
 
+    public List<Entidad> ObtenerEntidades()
+    {
+        return new List<Entidad>(entidades);
+    }
+
     public void AgregarEntidad(Entidad entidad)
     {
         entidades.Add(entidad);

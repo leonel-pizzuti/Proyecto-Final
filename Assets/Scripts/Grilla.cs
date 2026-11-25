@@ -3,6 +3,11 @@ public class Grilla
     private const int TAMANO = 20;
     private Celda[,] celdas;
 
+    public int Tamano
+    {
+        get { return TAMANO; }
+    }
+
     public Grilla()
     {
         celdas = new Celda[TAMANO, TAMANO];
@@ -49,6 +54,18 @@ public class Grilla
         entidad.celda.RemoverEntidad(entidad);
         celdaDestino.AgregarEntidad(entidad);
         entidad.celda = celdaDestino;
+        NotificarColisiones(entidad, celdaDestino);
         return true;
+    }
+
+    private void NotificarColisiones(Entidad entidad, Celda celda)
+    {
+        foreach (Entidad otra in celda.ObtenerEntidades())
+        {
+            if(otra != entidad){
+                entidad.Colisionar(otra);
+                otra.Colisionar(entidad);
+            }
+        }
     }
 }

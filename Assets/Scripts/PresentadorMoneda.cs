@@ -2,10 +2,17 @@ public abstract class PresentadorMoneda : PresentadorEntidad
 {
     protected Moneda moneda;
     protected VistaMoneda vistaMoneda;
+    protected ControladorMonedas controladorMonedas;
 
     public int ObtenerValor()
     {
         return moneda.Valor;
+    }
+
+    public void Recolectar(Entidad recolector)
+    {
+        controladorMonedas.Recolectar(moneda, recolector);
+        vistaMoneda.Destruir();
     }
 
     public void ActualizarVista()

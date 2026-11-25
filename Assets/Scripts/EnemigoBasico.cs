@@ -1,8 +1,9 @@
 public class EnemigoBasico : Enemigo
 {
-    public EnemigoBasico(Celda celda, float velocidad, IEstrategiaMovimiento estrategia)
+    public EnemigoBasico(Celda celda, int vida, float velocidad, IEstrategiaMovimiento estrategia)
     {
         this.celda = celda;
+        this.vida = vida;
         this.velocidad = velocidad;
         this.estrategia = estrategia;
     }
