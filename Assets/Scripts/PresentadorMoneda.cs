@@ -15,6 +15,12 @@ public abstract class PresentadorMoneda : PresentadorEntidad
         vistaMoneda.Destruir();
     }
 
+    public void Descartar()
+    {
+        moneda.celda.RemoverEntidad(moneda);
+        vistaMoneda.Destruir();
+    }
+
     public void ActualizarVista()
     {
         vistaMoneda.ActualizarVista(moneda.celda.posicion);

@@ -22,25 +22,15 @@ public abstract class PresentadorEnemigo : PresentadorEntidad
 
     public void Morir()
     {
-        if (enemigo == null || enemigo.celda == null)
-        {
-            return;
-        }
-
         Posicion posicion = enemigo.celda.posicion;
-        enemigo.celda.RemoverEntidad(enemigo);
-        enemigo.celda = null;
-
-        if (manejadorPartida != null)
-        {
-            manejadorPartida.RemoverEnemigo(enemigo);
-        }
-
-        if (vistaEnemigo != null)
-        {
-            vistaEnemigo.Destruir();
-        }
-
+        Descartar();
         alMorir?.Invoke(posicion);
+    }
+
+    public void Descartar()
+    {
+        enemigo.celda.RemoverEntidad(enemigo);
+        manejadorPartida.RemoverEnemigo(enemigo);
+        vistaEnemigo.Destruir();
     }
 }

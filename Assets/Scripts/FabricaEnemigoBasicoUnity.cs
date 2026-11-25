@@ -1,0 +1,44 @@
+using System;
+using UnityEngine;
+
+public class FabricaEnemigoBasicoUnity : IFabricaEnemigoUnity
+{
+    private readonly int vida;
+    private readonly float velocidad;
+
+    public int RondaDesde
+    {
+        get { return 1; }
+    }
+
+    public FabricaEnemigoBasicoUnity(int vida, float velocidad)
+    {
+        this.vida = vida;
+        this.velocidad = velocidad;
+    }
+
+    public ResultadoCreacionEnemigo Crear(Celda celda,
+                                          ControladorEntidades controladorEntidades,
+                                          ManejadorPartida manejadorPartida,
+                                          Action<Posicion> alMorir)
+    {
+        EnemigoBasico enemigo = new EnemigoBasico(celda, vida, velocidad, new MovimientoAleatorio());
+
+        GameObject objetoEnemigo = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        objetoEnemigo.name = "EnemigoBasico";
+        objetoEnemigo.transform.localScale = Vector3.one * 0.8f;
+
+        VistaEnemigoBasico vistaEnemigo = new VistaEnemigoBasico(objetoEnemigo.transform);
+        PresentadorEnemigoBasico presentadorEnemigo = new PresentadorEnemigoBasico(
+            vistaEnemigo,
+            controladorEntidades,
+            enemigo,
+            manejadorPartida,
+            alMorir
+        );
+
+        enemigo.AsignarPresentador(presentadorEnemigo);
+
+        return new ResultadoCreacionEnemigo(enemigo, presentadorEnemigo);
+    }
+}

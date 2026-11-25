@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ControladorJuegoUnity : MonoBehaviour
@@ -8,40 +9,77 @@ public class ControladorJuegoUnity : MonoBehaviour
     [SerializeField] private int danioExplosion = 1;
     [SerializeField] private int vidaEnemigoBasico = 3;
     [SerializeField] private float velocidadEnemigoBasico = 1f;
+    [SerializeField] private float duracionRonda = 20f;
+    [SerializeField] private int enemigosBasePorHorda = 3;
+    [SerializeField] private int incrementoEnemigosPorRonda = 1;
+    [SerializeField] private int maximoEnemigosPorHorda = 10;
 
     private Grilla grilla;
+    private ControladorEntidades controladorEntidades;
     private ControladorMonedas controladorMonedas;
     private ControladorBotin controladorBotin;
+    private ControladorAparicion controladorAparicion;
+    private ControladorRondas controladorRondas;
+    private CatalogoEnemigos catalogoEnemigos;
+    private IFabricaMonedaUnity fabricaMoneda;
     private ManejadorPartida manejadorPartida;
     private PresentadorJugador presentadorJugador;
     private VistaJugador vistaJugador;
+    private PresentadorRonda presentadorRonda;
     private float tiempoExplosion;
 
     private void Start()
     {
         grilla = new Grilla();
-        ControladorEntidades controladorEntidades = new ControladorEntidades(grilla);
+        controladorEntidades = new ControladorEntidades(grilla);
         controladorMonedas = new ControladorMonedas();
         controladorBotin = new ControladorBotin(grilla);
+        controladorAparicion = new ControladorAparicion(grilla);
         manejadorPartida = new ManejadorPartida();
+        fabricaMoneda = new FabricaMonedaBronceUnity();
+        catalogoEnemigos = new CatalogoEnemigos(new List<IFabricaEnemigoUnity>
+        {
+            new FabricaEnemigoBasicoUnity(vidaEnemigoBasico, velocidadEnemigoBasico)
+        });
 
-        CrearJugador(grilla, controladorEntidades);
-        CrearEnemigoBasico(grilla, controladorEntidades);
+        CrearJugador();
+
+        ProgresionRondas progresion = new ProgresionRondas(
+            duracionRonda,
+            enemigosBasePorHorda,
+            incrementoEnemigosPorRonda,
+            maximoEnemigosPorHorda
+        );
+
+        controladorRondas = new ControladorRondas(progresion, manejadorPartida);
+        presentadorRonda = new PresentadorRonda(controladorRondas, manejadorPartida, new VistaRonda());
+
+        controladorRondas.AlIniciarHorda += IniciarHorda;
+        controladorRondas.AlFinalizarRonda += FinalizarRonda;
+        controladorRondas.Iniciar();
+    }
+
+    private void OnDestroy()
+    {
+        controladorRondas.AlIniciarHorda -= IniciarHorda;
+        controladorRondas.AlFinalizarRonda -= FinalizarRonda;
     }
 
     private void Update()
     {
         ProcesarEntradaJugador();
+        controladorRondas.Actualizar(Time.deltaTime);
         manejadorPartida.Actualizar(Time.deltaTime);
         ActualizarExplosiones(Time.deltaTime);
     }
 
     private void OnGUI()
     {
-        GUI.Label(new Rect(10, 10, 200, 20), $"Dinero: {presentadorJugador.ObtenerDinero()}");
+        presentadorRonda.ActualizarVista();
+        GUI.Label(new Rect(10, 30, 200, 20), $"Dinero: {presentadorJugador.ObtenerDinero()}");
     }
 
-    private void CrearJugador(Grilla grilla, ControladorEntidades controladorEntidades)
+    private void CrearJugador()
     {
         Celda celdaInicial = grilla.ObtenerCelda(0, 0);
         Jugador jugador = new Jugador(celdaInicial);
@@ -52,33 +90,41 @@ public class ControladorJuegoUnity : MonoBehaviour
         vistaJugador.ActualizarVista();
     }
 
-    private void CrearEnemigoBasico(Grilla grilla, ControladorEntidades controladorEntidades)
+    private void IniciarHorda(int cantidadEnemigos)
     {
-        Celda celdaEnemigo = grilla.ObtenerCelda(0, 3);
-        EnemigoBasico enemigo = new EnemigoBasico(
-            celdaEnemigo,
-            vidaEnemigoBasico,
-            velocidadEnemigoBasico,
-            new MovimientoAleatorio()
-        );
+        for (int i = 0; i < cantidadEnemigos; i++)
+        {
+            CrearEnemigoAleatorio();
+        }
+    }
 
-        GameObject objetoEnemigo = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-        objetoEnemigo.name = "EnemigoBasico";
-        objetoEnemigo.transform.localScale = Vector3.one * 0.8f;
+    private void CrearEnemigoAleatorio()
+    {
+        IFabricaEnemigoUnity fabrica = catalogoEnemigos.ObtenerAleatoriaDisponible(controladorRondas.NumeroRonda);
 
-        VistaEnemigoBasico vistaEnemigo = new VistaEnemigoBasico(objetoEnemigo.transform);
-        PresentadorEnemigoBasico presentadorEnemigo = new PresentadorEnemigoBasico(
-            vistaEnemigo,
+        Celda celda = controladorAparicion.ObtenerCeldaLibre();
+
+        if (celda == null)
+        {
+            return;
+        }
+
+        ResultadoCreacionEnemigo resultado = fabrica.Crear(
+            celda,
             controladorEntidades,
-            enemigo,
             manejadorPartida,
             GenerarMonedasAlrededor
         );
 
-        enemigo.AsignarPresentador(presentadorEnemigo);
-        celdaEnemigo.AgregarEntidad(enemigo);
-        manejadorPartida.AgregarEnemigo(enemigo);
-        presentadorEnemigo.ActualizarVista();
+        celda.AgregarEntidad(resultado.Enemigo);
+        manejadorPartida.AgregarEnemigo(resultado.Enemigo);
+        resultado.Presentador.ActualizarVista();
+    }
+
+    private void FinalizarRonda()
+    {
+        manejadorPartida.Limpiar();
+        controladorMonedas.Limpiar();
     }
 
     private void ActualizarExplosiones(float deltaTiempo)
@@ -90,7 +136,6 @@ public class ControladorJuegoUnity : MonoBehaviour
             tiempoExplosion -= intervaloExplosion;
             CrearExplosion();
         }
-
     }
 
     private void CrearExplosion()
@@ -111,27 +156,12 @@ public class ControladorJuegoUnity : MonoBehaviour
     {
         foreach (Celda celda in controladorBotin.ObtenerCeldasAdyacentesVacias(posicion))
         {
-            CrearMonedaBronceEn(celda);
+            ResultadoCreacionMoneda resultado = fabricaMoneda.Crear(celda, controladorMonedas);
+
+            celda.AgregarEntidad(resultado.Moneda);
+            controladorMonedas.Registrar(resultado.Moneda);
+            resultado.Presentador.ActualizarVista();
         }
-    }
-
-    private void CrearMonedaBronceEn(Celda celdaMoneda)
-    {
-        MonedaBronce moneda = new MonedaBronce(celdaMoneda);
-
-        GameObject objetoMoneda = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-        objetoMoneda.name = "MonedaBronce";
-
-        VistaMonedaBronce vistaMoneda = new VistaMonedaBronce(objetoMoneda.transform);
-        PresentadorMonedaBronce presentadorMoneda = new PresentadorMonedaBronce(
-            moneda,
-            vistaMoneda,
-            controladorMonedas
-        );
-
-        moneda.AsignarPresentador(presentadorMoneda);
-        celdaMoneda.AgregarEntidad(moneda);
-        presentadorMoneda.ActualizarVista();
     }
 
     private void ProcesarEntradaJugador()

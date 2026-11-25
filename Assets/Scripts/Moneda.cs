@@ -9,6 +9,11 @@ public abstract class Moneda : Entidad
         presentadorMoneda = presentador;
     }
 
+    public void Descartar()
+    {
+        presentadorMoneda.Descartar();
+    }
+
     public override void Colisionar(Entidad entidad)
     {
         if (entidad.PuedeRecolectarMonedas)

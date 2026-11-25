@@ -21,6 +21,11 @@ public abstract class Enemigo : Entidad
         presentadorEnemigo = presentador;
     }
 
+    public void Descartar()
+    {
+        presentadorEnemigo.Descartar();
+    }
+
     public override void RecibirDanio(int cantidad)
     {
         if (!EstaMuerto)
