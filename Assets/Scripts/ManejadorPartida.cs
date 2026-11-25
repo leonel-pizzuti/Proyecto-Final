@@ -2,7 +2,12 @@ using System.Collections.Generic;
 
 public class ManejadorPartida
 {
-    private readonly List<Enemigo> enemigos;
+    private readonly List<Enemigo> enemigos = new List<Enemigo>();
+
+    public void AgregarEnemigo(Enemigo enemigo)
+    {
+        enemigos.Add(enemigo);
+    }
 
     public void Actualizar(float deltaTiempo)
     {

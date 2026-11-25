@@ -1,17 +1,13 @@
 public class EnemigoBasico : Enemigo
 {
-    public override void Colisionar(Entidad entidad)
+    public EnemigoBasico(Celda celda, float velocidad, IEstrategiaMovimiento estrategia)
     {
-        
+        this.celda = celda;
+        this.velocidad = velocidad;
+        this.estrategia = estrategia;
     }
 
-    public EnemigoBasico(float tiempoAcumulado, float velocidad, 
-                        PresentadorEnemigoBasico presentadorEnemigoBasico, 
-                        MovimientoAleatorio movimientoAleatorio)
+    public override void Colisionar(Entidad entidad)
     {
-        this.tiempoAcumulado = tiempoAcumulado;
-        this.velocidad = velocidad;
-        presentadorEnemigo = presentadorEnemigoBasico;
-        estrategia = movimientoAleatorio;
     }
 }

@@ -1,27 +1,51 @@
+using UnityEngine;
+
 public class VistaJugador : VistaEntidad
 {
-    public VistaJugador(PresentadorJugador presentador)
+    private readonly PresentadorJugador presentadorJugador;
+    private readonly Transform transformJugador;
+
+    public VistaJugador(PresentadorJugador presentador, Transform transformJugador)
     {
-        presentadorEntidad = presentador;
+        presentadorJugador = presentador;
+        this.transformJugador = transformJugador;
     }
 
     public void MoverArriba()
     {
-        ((PresentadorJugador)presentadorEntidad).MoverArriba();
+        if (presentadorJugador.MoverArriba())
+        {
+            ActualizarVista();
+        }
     }
 
     public void MoverAbajo()
     {
-        ((PresentadorJugador)presentadorEntidad).MoverAbajo();
+        if (presentadorJugador.MoverAbajo())
+        {
+            ActualizarVista();
+        }
     }
 
     public void MoverIzquierda()
     {
-        ((PresentadorJugador)presentadorEntidad).MoverIzquierda();
+        if (presentadorJugador.MoverIzquierda())
+        {
+            ActualizarVista();
+        }
     }
 
     public void MoverDerecha()
     {
-        ((PresentadorJugador)presentadorEntidad).MoverDerecha();
+        if (presentadorJugador.MoverDerecha())
+        {
+            ActualizarVista();
+        }
+    }
+
+    public void ActualizarVista()
+    {
+        Posicion posicion = presentadorJugador.ObtenerPosicion();
+        transformJugador.position = new Vector3(posicion.X, 0.5f, posicion.Y);
     }
 }

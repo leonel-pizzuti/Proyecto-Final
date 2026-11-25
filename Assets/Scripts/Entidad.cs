@@ -4,4 +4,8 @@ public abstract class Entidad
 
     public abstract void Colisionar(Entidad entidad);
 
+    public virtual bool PuedeMoverseA(Celda celda)
+    {
+        return true;
+    }
 }

@@ -34,20 +34,21 @@ public class Grilla
     {
         Posicion posicionEntidad = entidad.celda.posicion;
         Posicion destino = new Posicion(posicionEntidad.X + direccion.dx, posicionEntidad.Y + direccion.dy);
+        Celda celdaDestino = ObtenerCelda(destino.X, destino.Y);
 
-        if (EsValida(destino))
+        if (celdaDestino == null)
         {
-            celdas[posicionEntidad.X, posicionEntidad.Y].RemoverEntidad(entidad);
-            celdas[destino.X, destino.Y].AgregarEntidad(entidad);
-            entidad.celda = celdas[destino.X, destino.Y];
-            return true;
+            return false;
         }
 
-        return false;
-    }
+        if (!entidad.PuedeMoverseA(celdaDestino))
+        {
+            return false;
+        }
 
-    private bool EsValida(Posicion posicion)
-    {
-        return (posicion.X >= 0 && posicion.X < TAMANO) && (posicion.Y >= 0 && posicion.Y < TAMANO);
+        entidad.celda.RemoverEntidad(entidad);
+        celdaDestino.AgregarEntidad(entidad);
+        entidad.celda = celdaDestino;
+        return true;
     }
 }

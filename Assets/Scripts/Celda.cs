@@ -1,15 +1,24 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 
 public class Celda
 {
     public Posicion posicion { get; set; }
-    private List<Entidad> entidades;
+    private readonly List<Entidad> entidades;
 
     public Celda(int x, int y)
     {
         posicion = new Posicion(x, y);
         entidades = new List<Entidad>();
+    }
+
+    public bool EstaVacia()
+    {
+        return entidades.Count == 0;
+    }
+
+    public bool Contiene(Entidad entidad)
+    {
+        return entidades.Contains(entidad);
     }
 
     public void AgregarEntidad(Entidad entidad)
@@ -21,5 +30,4 @@ public class Celda
     {
         entidades.Remove(entidad);
     }
-
 }

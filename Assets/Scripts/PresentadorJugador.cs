@@ -1,6 +1,6 @@
 public class PresentadorJugador : PresentadorEntidad
 {
-    private Jugador jugador;
+    private readonly Jugador jugador;
 
     public PresentadorJugador(Jugador jugador, ControladorEntidades controladorEntidades)
     {
@@ -13,23 +13,23 @@ public class PresentadorJugador : PresentadorEntidad
         return jugador.celda.posicion;
     }
 
-    public void MoverArriba()
+    public bool MoverArriba()
     {
-        controladorEntidades.MoverEntidad(jugador, Direccion.Arriba);
+        return controladorEntidades.MoverEntidad(jugador, Direccion.Arriba);
     }
 
-    public void MoverAbajo()
+    public bool MoverAbajo()
     {
-        controladorEntidades.MoverEntidad(jugador, Direccion.Abajo);
+        return controladorEntidades.MoverEntidad(jugador, Direccion.Abajo);
     }
 
-    public void MoverIzquierda()
+    public bool MoverIzquierda()
     {
-        controladorEntidades.MoverEntidad(jugador, Direccion.Izquierda);
+        return controladorEntidades.MoverEntidad(jugador, Direccion.Izquierda);
     }
 
-    public void MoverDerecha()
+    public bool MoverDerecha()
     {
-        controladorEntidades.MoverEntidad(jugador, Direccion.Derecha);
+        return controladorEntidades.MoverEntidad(jugador, Direccion.Derecha);
     }
 }

@@ -1,33 +1,19 @@
 using System;
-using Unity.VisualScripting;
 
 public class MovimientoAleatorio : IEstrategiaMovimiento
 {
-    private Random random;
-    private Direccion direccion;
+    private static readonly Direccion[] direcciones =
+    {
+        Direccion.Arriba,
+        Direccion.Abajo,
+        Direccion.Izquierda,
+        Direccion.Derecha
+    };
+
+    private readonly Random random = new Random();
 
     public Direccion DecidirMovimiento(Enemigo enemigo)
     {
-        int opcion = random.Next(1, 6);
-        switch (opcion)
-        {
-            case 1:
-                direccion = Direccion.Nula;
-                break;
-            case 2:
-                direccion = Direccion.Arriba;
-                break;
-            case 3:
-                direccion = Direccion.Abajo;
-                break;
-            case 4:
-                direccion = Direccion.Izquierda;
-                break;
-            case 5:
-                direccion = Direccion.Derecha;
-                break;
-        }
-        
-        return direccion;
+        return direcciones[random.Next(direcciones.Length)];
     }
 }

@@ -4,7 +4,7 @@ public class PresentadorEnemigoBasico : PresentadorEnemigo
                                     ControladorEntidades controladorEntidades,
                                     EnemigoBasico enemigoBasico)
     {
-        vistaEntidad = vistaEnemigoBasico;
+        vistaEnemigo = vistaEnemigoBasico;
         this.controladorEntidades = controladorEntidades;
         enemigo = enemigoBasico;
     }
