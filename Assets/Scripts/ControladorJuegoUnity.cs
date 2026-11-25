@@ -15,6 +15,7 @@ public class ControladorJuegoUnity : MonoBehaviour
 
         CrearJugador(grilla, controladorEntidades);
         CrearEnemigoBasico(grilla, controladorEntidades);
+        CrearMonedaBronce(grilla);
     }
 
     private void Update()
@@ -58,6 +59,21 @@ public class ControladorJuegoUnity : MonoBehaviour
         celdaEnemigo.AgregarEntidad(enemigo);
         manejadorPartida.AgregarEnemigo(enemigo);
         presentadorEnemigo.ActualizarVista();
+    }
+
+    private void CrearMonedaBronce(Grilla grilla)
+    {
+        Celda celdaMoneda = grilla.ObtenerCelda(2, 2);
+        MonedaBronce moneda = new MonedaBronce(celdaMoneda);
+
+        GameObject objetoMoneda = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        objetoMoneda.name = "MonedaBronce";
+
+        VistaMonedaBronce vistaMoneda = new VistaMonedaBronce(objetoMoneda.transform);
+        PresentadorMonedaBronce presentadorMoneda = new PresentadorMonedaBronce(moneda, vistaMoneda);
+
+        celdaMoneda.AgregarEntidad(moneda);
+        presentadorMoneda.ActualizarVista();
     }
 
     private void ProcesarEntradaJugador()
