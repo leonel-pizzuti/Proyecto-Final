@@ -1,0 +1,17 @@
+using System;
+
+public class PresentadorEnemigoEvasivo : PresentadorEnemigo
+{
+    public PresentadorEnemigoEvasivo(VistaEnemigoEvasivo vistaEnemigoEvasivo,
+                                     ControladorEntidades controladorEntidades,
+                                     EnemigoEvasivo enemigoEvasivo,
+                                     ControladorEnemigos controladorEnemigos,
+                                     Action<Posicion> alMorir)
+    {
+        vistaEnemigo = vistaEnemigoEvasivo;
+        this.controladorEntidades = controladorEntidades;
+        enemigo = enemigoEvasivo;
+        this.controladorEnemigos = controladorEnemigos;
+        this.alMorir = alMorir;
+    }
+}

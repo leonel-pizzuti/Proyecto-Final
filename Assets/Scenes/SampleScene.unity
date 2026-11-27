@@ -321,6 +321,12 @@ MonoBehaviour:
   vidaEnemigoBasico: 3
   velocidadEnemigoBasico: 1
   prefabEnemigoBasico: {fileID: 9152946859210913291, guid: ee28d4134bcd74960aba9baf0e4d2cad, type: 3}
+  vidaEnemigoEvasivo: 5
+  velocidadEnemigoEvasivo: 1.6
+  prefabEnemigoEvasivo: {fileID: 3422789880090274368, guid: 9d8c83d8d084d4f7c877571d1e8cc30b, type: 3}
+  vidaEnemigoAvaro: 7
+  velocidadEnemigoAvaro: 1.8
+  prefabEnemigoAvaro: {fileID: 468551571951678233, guid: 85c2bc883979d5b6e96115f9ae4a3b37, type: 3}
   duracionRonda: 20
   enemigosBasePorHorda: 3
   incrementoEnemigosPorRonda: 1

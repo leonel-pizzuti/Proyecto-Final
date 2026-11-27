@@ -14,6 +14,12 @@ public class ControladorJuegoUnity : MonoBehaviour
     [SerializeField] private int vidaEnemigoBasico = 3;
     [SerializeField] private float velocidadEnemigoBasico = 1f;
     [SerializeField] private GameObject prefabEnemigoBasico = null;
+    [SerializeField] private int vidaEnemigoEvasivo = 5;
+    [SerializeField] private float velocidadEnemigoEvasivo = 1.6f;
+    [SerializeField] private GameObject prefabEnemigoEvasivo = null;
+    [SerializeField] private int vidaEnemigoAvaro = 7;
+    [SerializeField] private float velocidadEnemigoAvaro = 1.8f;
+    [SerializeField] private GameObject prefabEnemigoAvaro = null;
     [SerializeField] private float duracionRonda = 20f;
     [SerializeField] private int enemigosBasePorHorda = 3;
     [SerializeField] private int incrementoEnemigosPorRonda = 1;
@@ -68,7 +74,19 @@ public class ControladorJuegoUnity : MonoBehaviour
         fabricaMoneda = new FabricaMonedaBronceUnity();
         catalogoEnemigos = new CatalogoEnemigos(new List<IFabricaEnemigoUnity>
         {
-            new FabricaEnemigoBasicoUnity(vidaEnemigoBasico, velocidadEnemigoBasico, prefabEnemigoBasico)
+            new FabricaEnemigoBasicoUnity(vidaEnemigoBasico, velocidadEnemigoBasico, prefabEnemigoBasico),
+            new FabricaEnemigoEvasivoUnity(
+                vidaEnemigoEvasivo,
+                velocidadEnemigoEvasivo,
+                prefabEnemigoEvasivo,
+                () => presentadorJugador.ObtenerPosicion()
+            ),
+            new FabricaEnemigoAvaroUnity(
+                vidaEnemigoAvaro,
+                velocidadEnemigoAvaro,
+                prefabEnemigoAvaro,
+                controladorMonedas
+            )
         });
         progresionImpuestos = new ProgresionImpuestos(
             impuestoBase,
