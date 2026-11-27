@@ -53,6 +53,11 @@ public class PresentadorTienda
         );
     }
 
+    public void Ocultar()
+    {
+        vista.Ocultar();
+    }
+
     public void Comprar(int indice)
     {
         tienda.IntentarComprar(tienda.Mejoras[indice], jugador);

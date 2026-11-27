@@ -6,8 +6,7 @@ public class FabricaMonedaBronceUnity : IFabricaMonedaUnity
     {
         MonedaBronce moneda = new MonedaBronce(celda);
 
-        GameObject objetoMoneda = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-        objetoMoneda.name = "MonedaBronce";
+        GameObject objetoMoneda = new GameObject("MonedaBronce");
 
         VistaMonedaBronce vistaMoneda = new VistaMonedaBronce(objetoMoneda.transform);
         PresentadorMonedaBronce presentadorMoneda = new PresentadorMonedaBronce(

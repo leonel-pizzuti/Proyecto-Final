@@ -49,6 +49,11 @@ public class PresentadorTrivia
 
     }
 
+    public void Ocultar()
+    {
+        vista.Ocultar();
+    }
+
     public void Participar()
     {
         pregunta = banco.ObtenerParaRonda(numeroRonda);

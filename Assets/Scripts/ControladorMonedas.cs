@@ -9,6 +9,14 @@ public class ControladorMonedas
         monedas.Add(moneda);
     }
 
+    public void ActualizarAnimaciones(float deltaTiempo)
+    {
+        foreach (Moneda moneda in monedas)
+        {
+            moneda.ActualizarAnimacion(deltaTiempo);
+        }
+    }
+
     public void Recolectar(Moneda moneda, Entidad recolector)
     {
         monedas.Remove(moneda);

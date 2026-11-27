@@ -8,55 +8,62 @@ public class VistaTrivia
     public event Action<int> AlResponder;
     public event Action AlContinuar;
 
-    private GUIStyle estiloPregunta;
+    private GameObject panelActual;
+    private string claveActual;
 
     public void MostrarInvitacion(int numeroRonda, int gananciasRonda, int dineroActual)
     {
-        CrearPanel("Trivia", 520f, 380f);
+        string clave = $"Invitacion|{numeroRonda}|{gananciasRonda}|{dineroActual}";
+        CreadorUI creador = Iniciar(clave, "Trivia", 520f, 380f);
 
-        GUILayout.Label($"Ronda {numeroRonda}");
-        GUILayout.Label($"Ganancias obtenidas en esta ronda: {gananciasRonda}");
-        GUILayout.Label($"Dinero actual: {dineroActual}");
-        GUILayout.Space(10f);
-        GUILayout.Label("Si respondés bien, duplicás las ganancias de la ronda.");
-        GUILayout.Label("Si respondés mal, se reducen a la mitad.");
-        GUILayout.Label("Si no participás, conservás las ganancias originales.");
-        GUILayout.Space(10f);
-
-        if (GUILayout.Button("Participar", GUILayout.Height(38f)))
+        if (creador == null)
         {
-            AlParticipar?.Invoke();
+            return;
         }
 
-        if (GUILayout.Button("No participar", GUILayout.Height(38f)))
-        {
-            AlNoParticipar?.Invoke();
-        }
-
-        GUILayout.EndArea();
+        creador.AgregarTexto($"Ronda {numeroRonda}");
+        creador.AgregarTexto($"Ganancias obtenidas en esta ronda: {gananciasRonda}");
+        creador.AgregarTexto($"Dinero actual: {dineroActual}");
+        creador.AgregarEspacio(10f);
+        creador.AgregarTexto("Si respondés bien, duplicás las ganancias de la ronda.");
+        creador.AgregarTexto("Si respondés mal, se reducen a la mitad.");
+        creador.AgregarTexto("Si no participás, conservás las ganancias originales.");
+        creador.AgregarEspacio(10f);
+        creador.AgregarBoton("Participar", () => AlParticipar?.Invoke(), 38f);
+        creador.AgregarBoton("No participar", () => AlNoParticipar?.Invoke(), 38f);
     }
 
     public void MostrarPregunta(int numeroRonda, int gananciasRonda, PreguntaTrivia pregunta)
     {
-        CrearPanel("Trivia", 620f, 520f);
+        string clave = pregunta == null
+            ? $"PreguntaVacia|{numeroRonda}|{gananciasRonda}"
+            : $"Pregunta|{numeroRonda}|{gananciasRonda}|{pregunta.Ronda}|{pregunta.Texto}";
+        CreadorUI creador = Iniciar(clave, "Trivia", 620f, 520f);
 
-        GUILayout.Label($"Ronda {numeroRonda} | Pregunta {pregunta.Ronda}/50");
-        GUILayout.Label($"Ganancias en juego: {gananciasRonda}");
-        GUILayout.Space(10f);
-        GUILayout.Label(pregunta.Texto, ObtenerEstiloPregunta());
-        GUILayout.Space(10f);
+        if (creador == null)
+        {
+            return;
+        }
+
+        if (pregunta == null)
+        {
+            creador.AgregarTexto($"Ronda {numeroRonda}");
+            creador.AgregarTexto("No hay pregunta disponible para esta ronda.");
+            return;
+        }
+
+        creador.AgregarTexto($"Ronda {numeroRonda} | Pregunta {pregunta.Ronda}/50");
+        creador.AgregarTexto($"Ganancias en juego: {gananciasRonda}");
+        creador.AgregarEspacio(10f);
+        creador.AgregarTexto(pregunta.Texto, 100f, 18, FontStyle.Bold);
+        creador.AgregarEspacio(10f);
 
         for (int i = 0; i < pregunta.Opciones.Count; i++)
         {
+            int indice = i;
             string letra = ((char)('A' + i)).ToString();
-
-            if (GUILayout.Button($"{letra}. {pregunta.Opciones[i]}", GUILayout.Height(36f)))
-            {
-                AlResponder?.Invoke(i);
-            }
+            creador.AgregarBoton($"{letra}. {pregunta.Opciones[i]}", () => AlResponder?.Invoke(indice), 36f);
         }
-
-        GUILayout.EndArea();
     }
 
     public void MostrarResultado(int numeroRonda,
@@ -65,75 +72,59 @@ public class VistaTrivia
                                  ResultadoTrivia resultado,
                                  int dineroActual)
     {
-        CrearPanel("Resultado de la trivia", 560f, 400f);
+        string clave = $"Resultado|{numeroRonda}|{gananciasRonda}|{resultado}|{dineroActual}|{(pregunta == null ? 0 : pregunta.IndiceCorrecto)}";
+        CreadorUI creador = Iniciar(clave, "Resultado de la trivia", 560f, 400f);
 
-        GUILayout.Label($"Ronda {numeroRonda}");
-        GUILayout.Label($"Ganancias de la ronda: {gananciasRonda}");
-        GUILayout.Space(10f);
+        if (creador == null)
+        {
+            return;
+        }
+
+        creador.AgregarTexto($"Ronda {numeroRonda}");
+        creador.AgregarTexto($"Ganancias de la ronda: {gananciasRonda}");
+        creador.AgregarEspacio(10f);
 
         if (resultado == ResultadoTrivia.Correcta)
         {
-            GUILayout.Label($"¡Correcto! Las ganancias pasan a {gananciasRonda * 2}.");
+            creador.AgregarTexto($"¡Correcto! Las ganancias pasan a {gananciasRonda * 2}.");
         }
         else if (resultado == ResultadoTrivia.Incorrecta)
         {
-            GUILayout.Label($"Incorrecto. Las ganancias pasan a {gananciasRonda / 2}.");
+            creador.AgregarTexto($"Incorrecto. Las ganancias pasan a {gananciasRonda / 2}.");
         }
         else
         {
-            GUILayout.Label($"No participaste. Conservás {gananciasRonda}.");
+            creador.AgregarTexto($"No participaste. Conservás {gananciasRonda}.");
         }
 
         if (pregunta != null)
         {
-            GUILayout.Space(10f);
-            GUILayout.Label($"Respuesta correcta: {pregunta.Opciones[pregunta.IndiceCorrecto]}");
+            creador.AgregarEspacio(10f);
+            creador.AgregarTexto($"Respuesta correcta: {pregunta.Opciones[pregunta.IndiceCorrecto]}");
         }
 
-        GUILayout.Space(10f);
-        GUILayout.Label($"Dinero disponible: {dineroActual}");
-        GUILayout.FlexibleSpace();
-
-        if (GUILayout.Button("Continuar", GUILayout.Height(40f)))
-        {
-            AlContinuar?.Invoke();
-        }
-
-        GUILayout.EndArea();
+        creador.AgregarEspacio(10f);
+        creador.AgregarTexto($"Dinero disponible: {dineroActual}");
+        creador.AgregarBoton("Continuar", () => AlContinuar?.Invoke(), 40f);
     }
 
-    private void CrearPanel(string titulo, float ancho, float alto)
+    public void Ocultar()
     {
-        GUI.color = new Color(0f, 0f, 0f, 0.75f);
-        GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
-        GUI.color = Color.white;
-
-        ancho = Mathf.Min(ancho, Screen.width * 0.9f);
-        alto = Mathf.Min(alto, Screen.height * 0.9f);
-
-        Rect area = new Rect(
-            (Screen.width - ancho) / 2f,
-            (Screen.height - alto) / 2f,
-            ancho,
-            alto
-        );
-
-        GUI.Box(area, titulo);
-        GUILayout.BeginArea(new Rect(area.x + 20f, area.y + 30f, area.width - 40f, area.height - 50f));
+        FabricaUI.Destruir(panelActual);
+        panelActual = null;
+        claveActual = null;
     }
 
-    private GUIStyle ObtenerEstiloPregunta()
+    private CreadorUI Iniciar(string clave, string titulo, float ancho, float alto)
     {
-        if (estiloPregunta == null)
+        if (panelActual != null && clave == claveActual)
         {
-            estiloPregunta = new GUIStyle(GUI.skin.label)
-            {
-                wordWrap = true,
-                fontSize = 16,
-                fontStyle = FontStyle.Bold
-            };
+            return null;
         }
 
-        return estiloPregunta;
+        Ocultar();
+        panelActual = FabricaUI.CrearPanel(titulo, ancho, alto);
+        claveActual = clave;
+        return new CreadorUI(FabricaUI.ObtenerContenido(panelActual));
     }
 }

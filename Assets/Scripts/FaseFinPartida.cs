@@ -47,5 +47,6 @@ public class FaseFinPartida : IFasePartida
 
     public void Finalizar()
     {
+        presentador.Ocultar();
     }
 }

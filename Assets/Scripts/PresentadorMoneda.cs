@@ -25,4 +25,9 @@ public abstract class PresentadorMoneda : PresentadorEntidad
     {
         vistaMoneda.ActualizarVista(moneda.celda.posicion);
     }
+
+    public void ActualizarAnimacion(float deltaTiempo)
+    {
+        vistaMoneda.ActualizarAnimacion(deltaTiempo);
+    }
 }

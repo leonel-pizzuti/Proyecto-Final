@@ -27,6 +27,11 @@ public class PresentadorFinPartida
         vista.Mostrar(victoria, ronda, dinero);
     }
 
+    public void Ocultar()
+    {
+        vista.Ocultar();
+    }
+
     private void Reiniciar()
     {
         alReiniciar?.Invoke();

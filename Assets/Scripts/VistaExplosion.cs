@@ -4,11 +4,13 @@ public class VistaExplosion : VistaEntidad
 {
     private readonly Transform transformExplosion;
     private readonly float duracion;
+    private readonly GameObject prefabBloqueExplosion;
 
-    public VistaExplosion(Transform transformExplosion, float duracion)
+    public VistaExplosion(Transform transformExplosion, float duracion, GameObject prefabBloqueExplosion)
     {
         this.transformExplosion = transformExplosion;
         this.duracion = duracion;
+        this.prefabBloqueExplosion = prefabBloqueExplosion;
     }
 
     public void Mostrar(Posicion centro, int radio)
@@ -30,16 +32,8 @@ public class VistaExplosion : VistaEntidad
 
     private void CrearBloque(Vector3 posicionLocal)
     {
-        GameObject bloque = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        GameObject bloque = UnityEngine.Object.Instantiate(prefabBloqueExplosion);
         bloque.transform.SetParent(transformExplosion, false);
         bloque.transform.localPosition = posicionLocal;
-        bloque.transform.localScale = new Vector3(0.9f, 0.1f, 0.9f);
-
-        Renderer renderer = bloque.GetComponent<Renderer>();
-
-        if (renderer != null)
-        {
-            renderer.material.color = new Color(1f, 0.5f, 0f);
-        }
     }
 }

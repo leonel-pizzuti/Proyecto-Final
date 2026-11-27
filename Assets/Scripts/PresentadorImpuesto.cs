@@ -27,6 +27,11 @@ public class PresentadorImpuesto
         vista.Mostrar(monto, pagado, dineroRestante);
     }
 
+    public void Ocultar()
+    {
+        vista.Ocultar();
+    }
+
     private void Continuar()
     {
         alContinuar?.Invoke(pagado);

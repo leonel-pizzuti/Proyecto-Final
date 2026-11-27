@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class ControladorJuegoUnity : MonoBehaviour
 {
@@ -9,8 +10,10 @@ public class ControladorJuegoUnity : MonoBehaviour
     [SerializeField] private float duracionExplosion = 0.2f;
     [SerializeField] private int radioExplosion = 2;
     [SerializeField] private int danioExplosion = 1;
+    [SerializeField] private GameObject prefabBloqueExplosion = null;
     [SerializeField] private int vidaEnemigoBasico = 3;
     [SerializeField] private float velocidadEnemigoBasico = 1f;
+    [SerializeField] private GameObject prefabEnemigoBasico = null;
     [SerializeField] private float duracionRonda = 20f;
     [SerializeField] private int enemigosBasePorHorda = 3;
     [SerializeField] private int incrementoEnemigosPorRonda = 1;
@@ -52,6 +55,7 @@ public class ControladorJuegoUnity : MonoBehaviour
     private ProgresionImpuestos progresionImpuestos;
     private ControladorPartida controladorPartida;
     private float tiempoExplosion;
+    private Text textoDinero;
 
     private void Start()
     {
@@ -64,7 +68,7 @@ public class ControladorJuegoUnity : MonoBehaviour
         fabricaMoneda = new FabricaMonedaBronceUnity();
         catalogoEnemigos = new CatalogoEnemigos(new List<IFabricaEnemigoUnity>
         {
-            new FabricaEnemigoBasicoUnity(vidaEnemigoBasico, velocidadEnemigoBasico)
+            new FabricaEnemigoBasicoUnity(vidaEnemigoBasico, velocidadEnemigoBasico, prefabEnemigoBasico)
         });
         progresionImpuestos = new ProgresionImpuestos(
             impuestoBase,
@@ -74,6 +78,7 @@ public class ControladorJuegoUnity : MonoBehaviour
 
         CrearJugador();
         CrearTienda();
+        CrearHud();
 
         BancoPreguntasTrivia bancoPreguntasTrivia = new CargadorPreguntasTrivia().Cargar();
         VistaTrivia vistaTrivia = new VistaTrivia();
@@ -168,13 +173,28 @@ public class ControladorJuegoUnity : MonoBehaviour
         }
 
         controladorPartida.Actualizar(Time.deltaTime);
+        controladorMonedas.ActualizarAnimaciones(Time.deltaTime);
+        presentadorRonda.ActualizarVista();
+        textoDinero.text = $"Dinero: {presentadorJugador.ObtenerDinero()}";
+        controladorPartida.ActualizarVista();
     }
 
-    private void OnGUI()
+    private void CrearHud()
     {
-        presentadorRonda.ActualizarVista();
-        GUI.Label(new Rect(10, 30, 200, 20), $"Dinero: {presentadorJugador.ObtenerDinero()}");
-        controladorPartida.ActualizarVista();
+        textoDinero = FabricaUI.CrearTexto(
+            FabricaUI.ObtenerLienzo().transform,
+            string.Empty,
+            18,
+            FontStyle.Bold,
+            TextAnchor.UpperLeft
+        );
+
+        RectTransform rect = textoDinero.rectTransform;
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(0f, 1f);
+        rect.anchoredPosition = new Vector2(10f, -35f);
+        rect.sizeDelta = new Vector2(300f, 30f);
     }
 
     private void CrearJugador()
@@ -300,7 +320,11 @@ public class ControladorJuegoUnity : MonoBehaviour
         Explosion explosion = new Explosion(celda, mejoraRadio.ValorActual, danio);
 
         GameObject objetoExplosion = new GameObject("Explosion");
-        VistaExplosion vistaExplosion = new VistaExplosion(objetoExplosion.transform, duracionExplosion);
+        VistaExplosion vistaExplosion = new VistaExplosion(
+            objetoExplosion.transform,
+            duracionExplosion,
+            prefabBloqueExplosion
+        );
         PresentadorExplosion presentadorExplosion = new PresentadorExplosion(explosion, vistaExplosion, grilla);
 
         presentadorExplosion.Explotar();

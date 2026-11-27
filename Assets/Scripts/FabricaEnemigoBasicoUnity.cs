@@ -5,16 +5,18 @@ public class FabricaEnemigoBasicoUnity : IFabricaEnemigoUnity
 {
     private readonly int vida;
     private readonly float velocidad;
+    private readonly GameObject prefabEnemigoBasico;
 
     public int RondaDesde
     {
         get { return 1; }
     }
 
-    public FabricaEnemigoBasicoUnity(int vida, float velocidad)
+    public FabricaEnemigoBasicoUnity(int vida, float velocidad, GameObject prefabEnemigoBasico)
     {
         this.vida = vida;
         this.velocidad = velocidad;
+        this.prefabEnemigoBasico = prefabEnemigoBasico;
     }
 
     public ResultadoCreacionEnemigo Crear(Celda celda,
@@ -24,9 +26,8 @@ public class FabricaEnemigoBasicoUnity : IFabricaEnemigoUnity
     {
         EnemigoBasico enemigo = new EnemigoBasico(celda, vida, velocidad, new MovimientoAleatorio());
 
-        GameObject objetoEnemigo = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        GameObject objetoEnemigo = UnityEngine.Object.Instantiate(prefabEnemigoBasico);
         objetoEnemigo.name = "EnemigoBasico";
-        objetoEnemigo.transform.localScale = Vector3.one * 0.8f;
 
         VistaEnemigoBasico vistaEnemigo = new VistaEnemigoBasico(objetoEnemigo.transform);
         PresentadorEnemigoBasico presentadorEnemigo = new PresentadorEnemigoBasico(

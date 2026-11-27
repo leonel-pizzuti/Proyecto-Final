@@ -27,5 +27,6 @@ public class FaseTienda : IFasePartida
 
     public void Finalizar()
     {
+        presentador.Ocultar();
     }
 }

@@ -14,6 +14,11 @@ public abstract class Moneda : Entidad
         presentadorMoneda.Descartar();
     }
 
+    public void ActualizarAnimacion(float deltaTiempo)
+    {
+        presentadorMoneda.ActualizarAnimacion(deltaTiempo);
+    }
+
     public override void Colisionar(Entidad entidad)
     {
         if (entidad.PuedeRecolectarMonedas)

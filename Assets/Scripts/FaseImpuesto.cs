@@ -40,5 +40,6 @@ public class FaseImpuesto : IFasePartida
 
     public void Finalizar()
     {
+        presentador.Ocultar();
     }
 }

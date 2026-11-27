@@ -39,5 +39,6 @@ public class FaseTrivia : IFasePartida
 
     public void Finalizar()
     {
+        presentador.Ocultar();
     }
 }
