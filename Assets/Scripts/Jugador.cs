@@ -20,4 +20,15 @@ public class Jugador : Entidad
     {
         Dinero += moneda.Valor;
     }
+
+    public bool IntentarGastar(int cantidad)
+    {
+        if (Dinero < cantidad)
+        {
+            return false;
+        }
+
+        Dinero -= cantidad;
+        return true;
+    }
 }

@@ -4,7 +4,7 @@ public abstract class PresentadorEnemigo : PresentadorEntidad
 {
     protected Enemigo enemigo;
     protected VistaEntidadEnemigo vistaEnemigo;
-    protected ManejadorPartida manejadorPartida;
+    protected ControladorEnemigos controladorEnemigos;
     protected Action<Posicion> alMorir;
 
     public void MoverEnemigo(Direccion direccion)
@@ -30,7 +30,7 @@ public abstract class PresentadorEnemigo : PresentadorEntidad
     public void Descartar()
     {
         enemigo.celda.RemoverEntidad(enemigo);
-        manejadorPartida.RemoverEnemigo(enemigo);
+        controladorEnemigos.RemoverEnemigo(enemigo);
         vistaEnemigo.Destruir();
     }
 }

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-public class ManejadorPartida
+public class ControladorEnemigos
 {
     private readonly List<Enemigo> enemigos = new List<Enemigo>();
 

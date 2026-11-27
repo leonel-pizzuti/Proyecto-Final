@@ -21,11 +21,6 @@ public class Explosion : Entidad
     {
         List<Posicion> posiciones = new List<Posicion>();
 
-        /*if (celda == null)
-        {
-            return posiciones;
-        }*/
-
         int x = celda.posicion.X;
         int y = celda.posicion.Y;
 

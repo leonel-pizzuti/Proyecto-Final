@@ -2,19 +2,19 @@ using System;
 
 public class ProgresionRondas
 {
-    private readonly float duracionRonda;
+    private readonly Func<float> obtenerDuracion;
     private readonly int enemigosBasePorHorda;
     private readonly int incrementoEnemigosPorRonda;
     private readonly int maximoEnemigosPorHorda;
 
     public int NumeroRonda { get; private set; }
 
-    public ProgresionRondas(float duracionRonda,
+    public ProgresionRondas(Func<float> obtenerDuracion,
                             int enemigosBasePorHorda,
                             int incrementoEnemigosPorRonda,
                             int maximoEnemigosPorHorda)
     {
-        this.duracionRonda = duracionRonda;
+        this.obtenerDuracion = obtenerDuracion;
         this.enemigosBasePorHorda = enemigosBasePorHorda;
         this.incrementoEnemigosPorRonda = incrementoEnemigosPorRonda;
         this.maximoEnemigosPorHorda = maximoEnemigosPorHorda;
@@ -32,7 +32,7 @@ public class ProgresionRondas
 
     public float ObtenerDuracion()
     {
-        return duracionRonda;
+        return obtenerDuracion();
     }
 
     public int ObtenerCantidadEnemigos()

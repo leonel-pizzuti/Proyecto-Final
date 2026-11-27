@@ -19,7 +19,7 @@ public class FabricaEnemigoBasicoUnity : IFabricaEnemigoUnity
 
     public ResultadoCreacionEnemigo Crear(Celda celda,
                                           ControladorEntidades controladorEntidades,
-                                          ManejadorPartida manejadorPartida,
+                                          ControladorEnemigos controladorEnemigos,
                                           Action<Posicion> alMorir)
     {
         EnemigoBasico enemigo = new EnemigoBasico(celda, vida, velocidad, new MovimientoAleatorio());
@@ -33,7 +33,7 @@ public class FabricaEnemigoBasicoUnity : IFabricaEnemigoUnity
             vistaEnemigo,
             controladorEntidades,
             enemigo,
-            manejadorPartida,
+            controladorEnemigos,
             alMorir
         );
 

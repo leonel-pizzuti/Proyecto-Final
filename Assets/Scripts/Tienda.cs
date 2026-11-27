@@ -1,0 +1,27 @@
+using System.Collections.Generic;
+
+public class Tienda
+{
+    private readonly List<Mejora> mejoras;
+
+    public IReadOnlyList<Mejora> Mejoras
+    {
+        get { return mejoras; }
+    }
+
+    public Tienda(List<Mejora> mejoras)
+    {
+        this.mejoras = mejoras;
+    }
+
+    public bool IntentarComprar(Mejora mejora, Jugador jugador)
+    {
+        if (!jugador.IntentarGastar(mejora.PrecioActual))
+        {
+            return false;
+        }
+
+        mejora.SubirNivel();
+        return true;
+    }
+}

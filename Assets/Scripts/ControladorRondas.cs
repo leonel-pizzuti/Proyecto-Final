@@ -3,7 +3,7 @@ using System;
 public class ControladorRondas
 {
     private readonly ProgresionRondas progresion;
-    private readonly ManejadorPartida manejadorPartida;
+    private readonly ControladorEnemigos controladorEnemigos;
     private Ronda rondaActual;
 
     public event Action<int> AlIniciarRonda;
@@ -20,12 +20,17 @@ public class ControladorRondas
         get { return rondaActual.TiempoRestante; }
     }
 
+    public bool EstaFinalizada
+    {
+        get { return rondaActual.EstaFinalizada; }
+    }
+
     public int CantidadEnemigosHorda { get; private set; }
 
-    public ControladorRondas(ProgresionRondas progresion, ManejadorPartida manejadorPartida)
+    public ControladorRondas(ProgresionRondas progresion, ControladorEnemigos controladorEnemigos)
     {
         this.progresion = progresion;
-        this.manejadorPartida = manejadorPartida;
+        this.controladorEnemigos = controladorEnemigos;
     }
 
     public void Iniciar()
@@ -36,22 +41,21 @@ public class ControladorRondas
 
     public void Actualizar(float deltaTiempo)
     {
-        rondaActual.Actualizar(deltaTiempo);
-
-        if (rondaActual.EstaFinalizada)
+        if (!EstaFinalizada)
         {
-            AlFinalizarRonda?.Invoke();
-            IniciarSiguienteRonda();
-            return;
-        }
+            rondaActual.Actualizar(deltaTiempo);
 
-        if (manejadorPartida.EstaVacia)
-        {
-            IniciarHorda();
+            if (rondaActual.EstaFinalizada)
+            {
+                AlFinalizarRonda?.Invoke();
+            } else if (controladorEnemigos.EstaVacia)
+            {
+                IniciarHorda();
+            }
         }
     }
 
-    private void IniciarSiguienteRonda()
+    public void IniciarSiguienteRonda()
     {
         progresion.Avanzar();
         rondaActual = new Ronda(progresion.NumeroRonda, progresion.ObtenerDuracion());

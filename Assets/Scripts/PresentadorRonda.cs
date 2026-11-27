@@ -1,15 +1,15 @@
 public class PresentadorRonda
 {
     private readonly ControladorRondas controladorRondas;
-    private readonly ManejadorPartida manejadorPartida;
+    private readonly ControladorEnemigos controladorEnemigos;
     private readonly VistaRonda vista;
 
     public PresentadorRonda(ControladorRondas controladorRondas,
-                            ManejadorPartida manejadorPartida,
+                            ControladorEnemigos controladorEnemigos,
                             VistaRonda vista)
     {
         this.controladorRondas = controladorRondas;
-        this.manejadorPartida = manejadorPartida;
+        this.controladorEnemigos = controladorEnemigos;
         this.vista = vista;
     }
 
@@ -18,7 +18,7 @@ public class PresentadorRonda
         vista.Mostrar(
             controladorRondas.NumeroRonda,
             controladorRondas.TiempoRestante,
-            manejadorPartida.CantidadEnemigos
+            controladorEnemigos.CantidadEnemigos
         );
     }
 }
