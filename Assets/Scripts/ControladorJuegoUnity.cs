@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ControladorJuegoUnity : MonoBehaviour
 {
@@ -21,6 +23,10 @@ public class ControladorJuegoUnity : MonoBehaviour
     [SerializeField] private float suerteBase = 0f;
     [SerializeField] private float incrementoSuerte = 0.05f;
     [SerializeField] private float suerteMaxima = 0.5f;
+    [SerializeField] private int impuestoBase = 100;
+    [SerializeField] private float factorAumentoImpuesto = 1.5f;
+    [SerializeField] private int rondasEntreImpuestos = 5;
+    [SerializeField] private int rondaFinal = 50;
 
     private Grilla grilla;
     private ControladorEntidades controladorEntidades;
@@ -43,6 +49,7 @@ public class ControladorJuegoUnity : MonoBehaviour
     private Tienda tienda;
     private PresentadorTienda presentadorTienda;
     private VistaTienda vistaTienda;
+    private ProgresionImpuestos progresionImpuestos;
     private ControladorPartida controladorPartida;
     private float tiempoExplosion;
 
@@ -59,9 +66,22 @@ public class ControladorJuegoUnity : MonoBehaviour
         {
             new FabricaEnemigoBasicoUnity(vidaEnemigoBasico, velocidadEnemigoBasico)
         });
+        progresionImpuestos = new ProgresionImpuestos(
+            impuestoBase,
+            factorAumentoImpuesto,
+            rondasEntreImpuestos
+        );
 
         CrearJugador();
         CrearTienda();
+
+        BancoPreguntasTrivia bancoPreguntasTrivia = new CargadorPreguntasTrivia().Cargar();
+        VistaTrivia vistaTrivia = new VistaTrivia();
+        PresentadorTrivia presentadorTrivia = new PresentadorTrivia(
+            bancoPreguntasTrivia,
+            jugador,
+            vistaTrivia
+        );
 
         ProgresionRondas progresion = new ProgresionRondas(
             () => mejoraTiempo.ValorActual,
@@ -79,11 +99,48 @@ public class ControladorJuegoUnity : MonoBehaviour
             controladorMonedas,
             ActualizarExplosiones
         );
+        FaseTienda faseTienda = new FaseTienda(presentadorTienda);
 
-        controladorPartida = new ControladorPartida(controladorRondas, faseCombate, new FaseTienda());
+        VistaImpuesto vistaImpuesto = new VistaImpuesto();
+        PresentadorImpuesto presentadorImpuesto = new PresentadorImpuesto(vistaImpuesto);
+        VistaFinPartida vistaFinPartida = new VistaFinPartida();
+        PresentadorFinPartida presentadorFinPartida = new PresentadorFinPartida(vistaFinPartida);
+
+        Func<int, FaseTrivia> crearFaseTrivia = numeroRonda => new FaseTrivia(
+            numeroRonda,
+            jugador.DineroObtenidoEnRonda,
+            presentadorTrivia,
+            () => controladorPartida.ContinuarDespuesDeTrivia()
+        );
+
+        Func<int, FaseImpuesto> crearFaseImpuesto = monto => new FaseImpuesto(
+            monto,
+            jugador,
+            presentadorImpuesto,
+            pagado => controladorPartida.ContinuarDespuesDeImpuesto(pagado)
+        );
+
+        Func<bool, FaseFinPartida> crearFaseFinPartida = victoria => new FaseFinPartida(
+            victoria,
+            controladorRondas.NumeroRonda,
+            jugador.Dinero,
+            presentadorFinPartida,
+            ReiniciarPartida
+        );
+
+        controladorPartida = new ControladorPartida(
+            controladorRondas,
+            faseCombate,
+            faseTienda,
+            progresionImpuestos,
+            rondaFinal,
+            crearFaseTrivia,
+            crearFaseImpuesto,
+            crearFaseFinPartida
+        );
 
         controladorRondas.AlIniciarHorda += IniciarHorda;
-        controladorRondas.AlIniciarRonda += ReiniciarTiempoExplosion;
+        controladorRondas.AlIniciarRonda += IniciarRonda;
 
         controladorPartida.Iniciar();
     }
@@ -93,13 +150,13 @@ public class ControladorJuegoUnity : MonoBehaviour
         if (controladorRondas != null)
         {
             controladorRondas.AlIniciarHorda -= IniciarHorda;
-            controladorRondas.AlIniciarRonda -= ReiniciarTiempoExplosion;
+            controladorRondas.AlIniciarRonda -= IniciarRonda;
         }
 
         if (vistaTienda != null && presentadorTienda != null)
         {
             vistaTienda.AlComprar -= presentadorTienda.Comprar;
-            vistaTienda.AlIniciarSiguienteRonda -= presentadorTienda.IniciarSiguienteRonda;
+            vistaTienda.AlContinuar -= presentadorTienda.Continuar;
         }
     }
 
@@ -117,11 +174,7 @@ public class ControladorJuegoUnity : MonoBehaviour
     {
         presentadorRonda.ActualizarVista();
         GUI.Label(new Rect(10, 30, 200, 20), $"Dinero: {presentadorJugador.ObtenerDinero()}");
-
-        if (controladorPartida.EstaEnTienda)
-        {
-            presentadorTienda.ActualizarVista();
-        }
+        controladorPartida.ActualizarVista();
     }
 
     private void CrearJugador()
@@ -162,12 +215,19 @@ public class ControladorJuegoUnity : MonoBehaviour
         presentadorTienda = new PresentadorTienda(
             tienda,
             jugador,
+            progresionImpuestos,
+            () => controladorRondas.NumeroRonda,
             vistaTienda,
-            () => controladorPartida.IniciarSiguienteRonda()
+            () => controladorPartida.ContinuarDesdeTienda()
         );
 
         vistaTienda.AlComprar += presentadorTienda.Comprar;
-        vistaTienda.AlIniciarSiguienteRonda += presentadorTienda.IniciarSiguienteRonda;
+        vistaTienda.AlContinuar += presentadorTienda.Continuar;
+    }
+
+    private void ReiniciarPartida()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     private void IniciarHorda(int cantidadEnemigos)
@@ -201,9 +261,10 @@ public class ControladorJuegoUnity : MonoBehaviour
         resultado.Presentador.ActualizarVista();
     }
 
-    private void ReiniciarTiempoExplosion(int numeroRonda)
+    private void IniciarRonda(int numeroRonda)
     {
         tiempoExplosion = 0f;
+        jugador.IniciarRonda();
     }
 
     private void ActualizarExplosiones(float deltaTiempo)

@@ -1,6 +1,7 @@
 public class Jugador : Entidad
 {
     public int Dinero { get; private set; }
+    public int DineroObtenidoEnRonda { get; private set; }
 
     public override bool PuedeRecolectarMonedas
     {
@@ -19,6 +20,26 @@ public class Jugador : Entidad
     public override void RecibirMoneda(Moneda moneda)
     {
         Dinero += moneda.Valor;
+        DineroObtenidoEnRonda += moneda.Valor;
+    }
+
+    public void IniciarRonda()
+    {
+        DineroObtenidoEnRonda = 0;
+    }
+
+    public void AplicarResultadoTrivia(ResultadoTrivia resultado)
+    {
+        if (resultado == ResultadoTrivia.SinResponder)
+        {
+            return;
+        }
+
+        int gananciasFinales = resultado == ResultadoTrivia.Correcta
+            ? DineroObtenidoEnRonda * 2
+            : DineroObtenidoEnRonda / 2;
+
+        Dinero += gananciasFinales - DineroObtenidoEnRonda;
     }
 
     public bool IntentarGastar(int cantidad)

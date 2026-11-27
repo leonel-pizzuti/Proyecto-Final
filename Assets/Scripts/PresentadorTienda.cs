@@ -5,18 +5,24 @@ public class PresentadorTienda
 {
     private readonly Tienda tienda;
     private readonly Jugador jugador;
+    private readonly ProgresionImpuestos progresionImpuestos;
+    private readonly Func<int> obtenerRondaActual;
     private readonly VistaTienda vista;
-    private readonly Action alIniciarSiguienteRonda;
+    private readonly Action alContinuar;
 
     public PresentadorTienda(Tienda tienda,
                              Jugador jugador,
+                             ProgresionImpuestos progresionImpuestos,
+                             Func<int> obtenerRondaActual,
                              VistaTienda vista,
-                             Action alIniciarSiguienteRonda)
+                             Action alContinuar)
     {
         this.tienda = tienda;
         this.jugador = jugador;
+        this.progresionImpuestos = progresionImpuestos;
+        this.obtenerRondaActual = obtenerRondaActual;
         this.vista = vista;
-        this.alIniciarSiguienteRonda = alIniciarSiguienteRonda;
+        this.alContinuar = alContinuar;
     }
 
     public void ActualizarVista()
@@ -34,7 +40,17 @@ public class PresentadorTienda
             ));
         }
 
-        vista.Mostrar(jugador.Dinero, mejoras);
+        int rondaActual = obtenerRondaActual();
+        int proximoCobro = progresionImpuestos.ObtenerProximoCobro(rondaActual + 1);
+        int montoProximoImpuesto = progresionImpuestos.ObtenerMonto(proximoCobro);
+        int rondasHastaProximoImpuesto = proximoCobro - rondaActual;
+
+        vista.Mostrar(
+            jugador.Dinero,
+            mejoras,
+            montoProximoImpuesto,
+            rondasHastaProximoImpuesto
+        );
     }
 
     public void Comprar(int indice)
@@ -42,8 +58,8 @@ public class PresentadorTienda
         tienda.IntentarComprar(tienda.Mejoras[indice], jugador);
     }
 
-    public void IniciarSiguienteRonda()
+    public void Continuar()
     {
-        alIniciarSiguienteRonda?.Invoke();
+        alContinuar?.Invoke();
     }
 }

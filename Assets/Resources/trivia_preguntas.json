@@ -1,0 +1,304 @@
+{
+  "preguntas": [
+    {
+      "texto": "¿Cuál es el color del cielo en un día despejado?",
+      "opciones": ["Azul", "Verde", "Rojo", "Negro"],
+      "indiceCorrecto": 0,
+      "ronda": 1
+    },
+    {
+      "texto": "¿Cuántos días tiene una semana?",
+      "opciones": ["5", "6", "7", "8"],
+      "indiceCorrecto": 2,
+      "ronda": 2
+    },
+    {
+      "texto": "¿Cuánto es 2 + 2?",
+      "opciones": ["3", "4", "5", "6"],
+      "indiceCorrecto": 1,
+      "ronda": 3
+    },
+    {
+      "texto": "¿Cuál es el animal que maúlla?",
+      "opciones": ["Perro", "Gato", "Vaca", "Caballo"],
+      "indiceCorrecto": 1,
+      "ronda": 4
+    },
+    {
+      "texto": "¿Cuál es la capital de Argentina?",
+      "opciones": ["Córdoba", "Rosario", "Buenos Aires", "Mendoza"],
+      "indiceCorrecto": 2,
+      "ronda": 5
+    },
+    {
+      "texto": "¿Cuántos meses tiene un año?",
+      "opciones": ["10", "11", "12", "13"],
+      "indiceCorrecto": 2,
+      "ronda": 6
+    },
+    {
+      "texto": "¿Qué planeta es conocido como el planeta rojo?",
+      "opciones": ["Marte", "Venus", "Júpiter", "Saturno"],
+      "indiceCorrecto": 0,
+      "ronda": 7
+    },
+    {
+      "texto": "¿Cuál es el océano más grande del mundo?",
+      "opciones": ["Atlántico", "Índico", "Pacífico", "Ártico"],
+      "indiceCorrecto": 2,
+      "ronda": 8
+    },
+    {
+      "texto": "¿Cuántas patas tiene una araña?",
+      "opciones": ["6", "8", "10", "12"],
+      "indiceCorrecto": 1,
+      "ronda": 9
+    },
+    {
+      "texto": "¿Cuál es el resultado de 5 × 3?",
+      "opciones": ["10", "15", "20", "25"],
+      "indiceCorrecto": 1,
+      "ronda": 10
+    },
+    {
+      "texto": "¿Quién escribió \"Cien años de soledad\"?",
+      "opciones": ["Gabriel García Márquez", "Julio Cortázar", "Jorge Luis Borges", "Mario Vargas Llosa"],
+      "indiceCorrecto": 0,
+      "ronda": 11
+    },
+    {
+      "texto": "¿Cuál es el río más caudaloso del mundo?",
+      "opciones": ["Amazonas", "Nilo", "Yangtsé", "Misisipi"],
+      "indiceCorrecto": 0,
+      "ronda": 12
+    },
+    {
+      "texto": "¿En qué país se originó la pizza?",
+      "opciones": ["Italia", "Francia", "Grecia", "España"],
+      "indiceCorrecto": 0,
+      "ronda": 13
+    },
+    {
+      "texto": "¿Cuál es el hueso más largo del cuerpo humano?",
+      "opciones": ["Fémur", "Tibia", "Húmero", "Radio"],
+      "indiceCorrecto": 0,
+      "ronda": 14
+    },
+    {
+      "texto": "¿Cuántos continentes hay?",
+      "opciones": ["5", "6", "7", "8"],
+      "indiceCorrecto": 2,
+      "ronda": 15
+    },
+    {
+      "texto": "¿Cuál es la moneda de Japón?",
+      "opciones": ["Yuan", "Yen", "Won", "Ringgit"],
+      "indiceCorrecto": 1,
+      "ronda": 16
+    },
+    {
+      "texto": "¿Qué gas absorben las plantas para la fotosíntesis?",
+      "opciones": ["Oxígeno", "Nitrógeno", "Dióxido de carbono", "Hidrógeno"],
+      "indiceCorrecto": 2,
+      "ronda": 17
+    },
+    {
+      "texto": "¿Quién pintó la Mona Lisa?",
+      "opciones": ["Miguel Ángel", "Leonardo da Vinci", "Rafael", "Donatello"],
+      "indiceCorrecto": 1,
+      "ronda": 18
+    },
+    {
+      "texto": "¿Cuál es la capital de Francia?",
+      "opciones": ["Lyon", "Marsella", "París", "Niza"],
+      "indiceCorrecto": 2,
+      "ronda": 19
+    },
+    {
+      "texto": "¿Cuántos lados tiene un hexágono?",
+      "opciones": ["5", "6", "7", "8"],
+      "indiceCorrecto": 1,
+      "ronda": 20
+    },
+    {
+      "texto": "¿Cuál es el elemento químico con símbolo O?",
+      "opciones": ["Oro", "Oxígeno", "Osmio", "Plata"],
+      "indiceCorrecto": 1,
+      "ronda": 21
+    },
+    {
+      "texto": "¿Qué país tiene forma de bota?",
+      "opciones": ["Italia", "Grecia", "Portugal", "Croacia"],
+      "indiceCorrecto": 0,
+      "ronda": 22
+    },
+    {
+      "texto": "¿Quién fue el primer hombre en pisar la Luna?",
+      "opciones": ["Yuri Gagarin", "Neil Armstrong", "Buzz Aldrin", "Michael Collins"],
+      "indiceCorrecto": 1,
+      "ronda": 23
+    },
+    {
+      "texto": "¿Cuál es el planeta más grande del sistema solar?",
+      "opciones": ["Saturno", "Júpiter", "Neptuno", "Urano"],
+      "indiceCorrecto": 1,
+      "ronda": 24
+    },
+    {
+      "texto": "¿Cuántos jugadores tiene un equipo de fútbol en cancha?",
+      "opciones": ["9", "10", "11", "12"],
+      "indiceCorrecto": 2,
+      "ronda": 25
+    },
+    {
+      "texto": "¿Cuál es el idioma oficial de Brasil?",
+      "opciones": ["Español", "Portugués", "Inglés", "Francés"],
+      "indiceCorrecto": 1,
+      "ronda": 26
+    },
+    {
+      "texto": "¿Qué instrumento tiene 88 teclas?",
+      "opciones": ["Piano", "Órgano", "Acordeón", "Clavicémbalo"],
+      "indiceCorrecto": 0,
+      "ronda": 27
+    },
+    {
+      "texto": "¿Cuál es el metal líquido a temperatura ambiente?",
+      "opciones": ["Mercurio", "Plomo", "Aluminio", "Cobre"],
+      "indiceCorrecto": 0,
+      "ronda": 28
+    },
+    {
+      "texto": "¿Quién escribió \"Don Quijote de la Mancha\"?",
+      "opciones": ["Miguel de Cervantes", "Lope de Vega", "Federico García Lorca", "Calderón de la Barca"],
+      "indiceCorrecto": 0,
+      "ronda": 29
+    },
+    {
+      "texto": "¿Cuál es la montaña más alta del mundo?",
+      "opciones": ["K2", "Everest", "Kangchenjunga", "Aconcagua"],
+      "indiceCorrecto": 1,
+      "ronda": 30
+    },
+    {
+      "texto": "¿Qué órgano bombea la sangre?",
+      "opciones": ["Pulmón", "Hígado", "Corazón", "Riñón"],
+      "indiceCorrecto": 2,
+      "ronda": 31
+    },
+    {
+      "texto": "¿Cuál es la capital de Australia?",
+      "opciones": ["Sídney", "Melbourne", "Canberra", "Perth"],
+      "indiceCorrecto": 2,
+      "ronda": 32
+    },
+    {
+      "texto": "¿En qué año cayó el Muro de Berlín?",
+      "opciones": ["1987", "1989", "1991", "1993"],
+      "indiceCorrecto": 1,
+      "ronda": 33
+    },
+    {
+      "texto": "¿Cuál es el símbolo químico del oro?",
+      "opciones": ["Ag", "Au", "Fe", "Cu"],
+      "indiceCorrecto": 1,
+      "ronda": 34
+    },
+    {
+      "texto": "¿Qué científico formuló la teoría de la relatividad?",
+      "opciones": ["Newton", "Einstein", "Galileo", "Bohr"],
+      "indiceCorrecto": 1,
+      "ronda": 35
+    },
+    {
+      "texto": "¿Cuál es el océano que baña las costas de Argentina?",
+      "opciones": ["Pacífico", "Índico", "Atlántico", "Ártico"],
+      "indiceCorrecto": 2,
+      "ronda": 36
+    },
+    {
+      "texto": "¿Cuántos huesos tiene el cuerpo humano adulto?",
+      "opciones": ["206", "201", "210", "198"],
+      "indiceCorrecto": 0,
+      "ronda": 37
+    },
+    {
+      "texto": "¿Qué país es conocido como la tierra del sol naciente?",
+      "opciones": ["China", "Japón", "Corea del Sur", "Tailandia"],
+      "indiceCorrecto": 1,
+      "ronda": 38
+    },
+    {
+      "texto": "¿Cuál es la fórmula química del agua?",
+      "opciones": ["CO2", "H2O", "O2", "NaCl"],
+      "indiceCorrecto": 1,
+      "ronda": 39
+    },
+    {
+      "texto": "¿Quién compuso la Quinta Sinfonía?",
+      "opciones": ["Mozart", "Beethoven", "Bach", "Chopin"],
+      "indiceCorrecto": 1,
+      "ronda": 40
+    },
+    {
+      "texto": "¿Cuál es el desierto cálido más grande del mundo?",
+      "opciones": ["Sahara", "Gobi", "Kalahari", "Atacama"],
+      "indiceCorrecto": 0,
+      "ronda": 41
+    },
+    {
+      "texto": "¿Qué país ganó el Mundial de Fútbol 2022?",
+      "opciones": ["Francia", "Argentina", "Brasil", "Alemania"],
+      "indiceCorrecto": 1,
+      "ronda": 42
+    },
+    {
+      "texto": "¿Cuál es la unidad de fuerza en el Sistema Internacional?",
+      "opciones": ["Julio", "Newton", "Vatio", "Pascal"],
+      "indiceCorrecto": 1,
+      "ronda": 43
+    },
+    {
+      "texto": "¿Qué escritor creó al personaje Sherlock Holmes?",
+      "opciones": ["Agatha Christie", "Arthur Conan Doyle", "Edgar Allan Poe", "Charles Dickens"],
+      "indiceCorrecto": 1,
+      "ronda": 44
+    },
+    {
+      "texto": "¿Cuál es el río que atraviesa Egipto?",
+      "opciones": ["Nilo", "Éufrates", "Tigris", "Congo"],
+      "indiceCorrecto": 0,
+      "ronda": 45
+    },
+    {
+      "texto": "¿Cuál es la capital de Canadá?",
+      "opciones": ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+      "indiceCorrecto": 2,
+      "ronda": 46
+    },
+    {
+      "texto": "¿Qué partícula subatómica tiene carga negativa?",
+      "opciones": ["Protón", "Neutrón", "Electrón", "Fotón"],
+      "indiceCorrecto": 2,
+      "ronda": 47
+    },
+    {
+      "texto": "¿En qué año terminó la Segunda Guerra Mundial?",
+      "opciones": ["1943", "1944", "1945", "1946"],
+      "indiceCorrecto": 2,
+      "ronda": 48
+    },
+    {
+      "texto": "¿Cuál es el país más grande del mundo por superficie?",
+      "opciones": ["Canadá", "China", "Rusia", "Estados Unidos"],
+      "indiceCorrecto": 2,
+      "ronda": 49
+    },
+    {
+      "texto": "¿Qué matemático griego es conocido por el teorema de la hipotenusa?",
+      "opciones": ["Pitágoras", "Euclides", "Arquímedes", "Tales"],
+      "indiceCorrecto": 0,
+      "ronda": 50
+    }
+  ]
+}

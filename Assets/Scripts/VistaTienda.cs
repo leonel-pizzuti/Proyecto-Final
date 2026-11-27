@@ -5,9 +5,12 @@ using UnityEngine;
 public class VistaTienda
 {
     public event Action<int> AlComprar;
-    public event Action AlIniciarSiguienteRonda;
+    public event Action AlContinuar;
 
-    public void Mostrar(int dinero, List<MejoraVista> mejoras)
+    public void Mostrar(int dinero,
+                        List<MejoraVista> mejoras,
+                        int montoProximoImpuesto,
+                        int rondasHastaProximoImpuesto)
     {
         GUI.color = new Color(0f, 0f, 0f, 0.7f);
         GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
@@ -26,6 +29,7 @@ public class VistaTienda
         GUILayout.BeginArea(new Rect(area.x + 20f, area.y + 30f, area.width - 40f, area.height - 50f));
 
         GUILayout.Label($"Dinero disponible: {dinero}");
+        MostrarInformacionImpuesto(montoProximoImpuesto, rondasHastaProximoImpuesto);
         GUILayout.Space(10f);
 
         for (int i = 0; i < mejoras.Count; i++)
@@ -51,9 +55,18 @@ public class VistaTienda
 
         if (GUILayout.Button("Comenzar siguiente ronda", GUILayout.Height(40f)))
         {
-            AlIniciarSiguienteRonda?.Invoke();
+            AlContinuar?.Invoke();
         }
 
         GUILayout.EndArea();
+    }
+
+    private void MostrarInformacionImpuesto(int montoProximoImpuesto, int rondasHastaProximoImpuesto)
+    {
+        string textoRondas = rondasHastaProximoImpuesto == 1
+            ? "1 ronda"
+            : $"{rondasHastaProximoImpuesto} rondas";
+
+        GUILayout.Label($"Próximo impuesto: {montoProximoImpuesto} monedas en {textoRondas}");
     }
 }

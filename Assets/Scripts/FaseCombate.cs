@@ -38,6 +38,10 @@ public class FaseCombate : IFasePartida
         }
     }
 
+    public void ActualizarVista()
+    {
+    }
+
     public void Finalizar()
     {
         controladorEnemigos.Limpiar();

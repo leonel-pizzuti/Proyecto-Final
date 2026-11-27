@@ -6,5 +6,7 @@ public interface IFasePartida
 
     void Actualizar(float deltaTiempo);
 
+    void ActualizarVista();
+
     void Finalizar();
 }
