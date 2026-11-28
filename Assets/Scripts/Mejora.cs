@@ -25,5 +25,10 @@ public abstract class Mejora
         Nivel++;
     }
 
+    public void EstablecerNivel(int nivel)
+    {
+        Nivel = nivel;
+    }
+
     public abstract string ObtenerValorActual();
 }

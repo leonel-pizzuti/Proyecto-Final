@@ -1,19 +1,24 @@
+using System;
+
 public class FaseTienda : IFasePartida
 {
     private readonly PresentadorTienda presentador;
+    private readonly Action alIniciar;
 
     public bool PermiteEntradaJugador
     {
         get { return false; }
     }
 
-    public FaseTienda(PresentadorTienda presentador)
+    public FaseTienda(PresentadorTienda presentador, Action alIniciar)
     {
         this.presentador = presentador;
+        this.alIniciar = alIniciar;
     }
 
     public void Iniciar()
     {
+        alIniciar?.Invoke();
     }
 
     public void Actualizar(float deltaTiempo)

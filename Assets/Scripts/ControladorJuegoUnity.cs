@@ -72,8 +72,12 @@ public class ControladorJuegoUnity : MonoBehaviour
     private VistaTienda vistaTienda;
     private ProgresionImpuestos progresionImpuestos;
     private ControladorPartida controladorPartida;
+    private ServicioPartidaGuardada servicioPartidaGuardada;
+    private PresentadorMenu presentadorMenu;
     private float tiempoExplosion;
     private Text textoDinero;
+    private bool partidaIniciada;
+    private bool partidaFinalizadaGuardada;
 
     private void Start()
     {
@@ -129,6 +133,14 @@ public class ControladorJuegoUnity : MonoBehaviour
         CrearTienda();
         CrearHud();
 
+        servicioPartidaGuardada = new ServicioPartidaGuardada(
+            new RepositorioPartidaPlayerPrefs(),
+            jugador,
+            tienda,
+            progresionImpuestos,
+            rondaFinal
+        );
+
         BancoPreguntasTrivia bancoPreguntasTrivia = new CargadorPreguntasTrivia().Cargar();
         VistaTrivia vistaTrivia = new VistaTrivia();
         PresentadorTrivia presentadorTrivia = new PresentadorTrivia(
@@ -153,7 +165,7 @@ public class ControladorJuegoUnity : MonoBehaviour
             controladorMonedas,
             ActualizarExplosiones
         );
-        FaseTienda faseTienda = new FaseTienda(presentadorTienda);
+        FaseTienda faseTienda = new FaseTienda(presentadorTienda, GuardarPartidaSiguienteRonda);
 
         VistaImpuesto vistaImpuesto = new VistaImpuesto();
         PresentadorImpuesto presentadorImpuesto = new PresentadorImpuesto(vistaImpuesto);
@@ -196,11 +208,19 @@ public class ControladorJuegoUnity : MonoBehaviour
         controladorRondas.AlIniciarHorda += IniciarHorda;
         controladorRondas.AlIniciarRonda += IniciarRonda;
 
-        controladorPartida.Iniciar();
+        presentadorMenu = new PresentadorMenu(
+            new VistaMenu(),
+            () => servicioPartidaGuardada.HayPartidaGuardada,
+            IniciarNuevaPartida,
+            ContinuarPartidaGuardada
+        );
+        presentadorMenu.Mostrar();
     }
 
     private void OnDestroy()
     {
+        GuardarPartidaEnPausa();
+
         if (controladorRondas != null)
         {
             controladorRondas.AlIniciarHorda -= IniciarHorda;
@@ -210,12 +230,34 @@ public class ControladorJuegoUnity : MonoBehaviour
         if (vistaTienda != null && presentadorTienda != null)
         {
             vistaTienda.AlComprar -= presentadorTienda.Comprar;
+            vistaTienda.AlComprar -= GuardarPartidaDespuesDeCompra;
             vistaTienda.AlContinuar -= presentadorTienda.Continuar;
+        }
+    }
+
+    private void OnApplicationPause(bool pausa)
+    {
+        if (pausa)
+        {
+            GuardarPartidaEnPausa();
+        }
+    }
+
+    private void OnApplicationFocus(bool tieneFoco)
+    {
+        if (!tieneFoco)
+        {
+            GuardarPartidaEnPausa();
         }
     }
 
     private void Update()
     {
+        if (!partidaIniciada)
+        {
+            return;
+        }
+
         if (controladorPartida.PermiteEntradaJugador)
         {
             ProcesarEntradaJugador();
@@ -226,6 +268,12 @@ public class ControladorJuegoUnity : MonoBehaviour
         presentadorRonda.ActualizarVista();
         textoDinero.text = $"Dinero: {presentadorJugador.ObtenerDinero()}";
         controladorPartida.ActualizarVista();
+
+        if (controladorPartida.EstaFinalizada && !partidaFinalizadaGuardada)
+        {
+            servicioPartidaGuardada.Eliminar();
+            partidaFinalizadaGuardada = true;
+        }
     }
 
     private void CrearHud()
@@ -244,6 +292,7 @@ public class ControladorJuegoUnity : MonoBehaviour
         rect.pivot = new Vector2(0f, 1f);
         rect.anchoredPosition = new Vector2(10f, -35f);
         rect.sizeDelta = new Vector2(300f, 30f);
+        textoDinero.gameObject.SetActive(false);
     }
 
     private void CrearJugador()
@@ -291,7 +340,91 @@ public class ControladorJuegoUnity : MonoBehaviour
         );
 
         vistaTienda.AlComprar += presentadorTienda.Comprar;
+        vistaTienda.AlComprar += GuardarPartidaDespuesDeCompra;
         vistaTienda.AlContinuar += presentadorTienda.Continuar;
+    }
+
+    private void IniciarNuevaPartida()
+    {
+        servicioPartidaGuardada.Eliminar();
+        jugador.RestaurarDinero(0);
+
+        foreach (Mejora mejora in tienda.Mejoras)
+        {
+            mejora.EstablecerNivel(0);
+        }
+
+        IniciarPartida(1);
+    }
+
+    private void ContinuarPartidaGuardada()
+    {
+        if (!servicioPartidaGuardada.IntentarRestaurar(out int rondaActual))
+        {
+            presentadorMenu.MostrarError("No se pudo cargar la partida guardada.");
+            return;
+        }
+
+        IniciarPartida(rondaActual);
+    }
+
+    private void IniciarPartida(int rondaActual)
+    {
+        presentadorMenu.Ocultar();
+        textoDinero.gameObject.SetActive(true);
+        partidaIniciada = true;
+        partidaFinalizadaGuardada = false;
+        controladorPartida.Iniciar(rondaActual);
+    }
+
+    private void GuardarPartida()
+    {
+        if (!partidaIniciada || servicioPartidaGuardada == null || controladorPartida == null)
+        {
+            return;
+        }
+
+        if (controladorPartida.EstaFinalizada)
+        {
+            return;
+        }
+
+        servicioPartidaGuardada.Guardar(controladorRondas.NumeroRonda);
+    }
+
+    private void GuardarPartidaSiguienteRonda()
+    {
+        if (!partidaIniciada || servicioPartidaGuardada == null || controladorPartida == null)
+        {
+            return;
+        }
+
+        int siguienteRonda = controladorRondas.NumeroRonda + 1;
+
+        if (siguienteRonda > rondaFinal)
+        {
+            return;
+        }
+
+        servicioPartidaGuardada.Guardar(siguienteRonda);
+    }
+
+    private void GuardarPartidaDespuesDeCompra(int indice)
+    {
+        GuardarPartidaSiguienteRonda();
+    }
+
+    private void GuardarPartidaEnPausa()
+    {
+        if (!partidaIniciada || controladorPartida == null)
+        {
+            return;
+        }
+
+        if (controladorPartida.EstaEnTienda)
+        {
+            GuardarPartidaSiguienteRonda();
+        }
     }
 
     private void ReiniciarPartida()
@@ -334,6 +467,7 @@ public class ControladorJuegoUnity : MonoBehaviour
     {
         tiempoExplosion = 0f;
         jugador.IniciarRonda();
+        GuardarPartida();
     }
 
     private void ActualizarExplosiones(float deltaTiempo)

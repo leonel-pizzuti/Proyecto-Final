@@ -33,10 +33,11 @@ public class ControladorRondas
         this.controladorEnemigos = controladorEnemigos;
     }
 
-    public void Iniciar()
+    public void Iniciar(int numeroRonda)
     {
         progresion.Reiniciar();
-        IniciarSiguienteRonda();
+        progresion.EstablecerNumeroRonda(numeroRonda);
+        IniciarRondaActual();
     }
 
     public void Actualizar(float deltaTiempo)
@@ -58,6 +59,11 @@ public class ControladorRondas
     public void IniciarSiguienteRonda()
     {
         progresion.Avanzar();
+        IniciarRondaActual();
+    }
+
+    private void IniciarRondaActual()
+    {
         rondaActual = new Ronda(progresion.NumeroRonda, progresion.ObtenerDuracion());
         CantidadEnemigosHorda = progresion.ObtenerCantidadEnemigos();
 

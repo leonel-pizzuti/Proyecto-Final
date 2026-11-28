@@ -24,4 +24,17 @@ public class Tienda
         mejora.SubirNivel();
         return true;
     }
+
+    public Mejora ObtenerMejora(string nombre)
+    {
+        foreach (Mejora actual in mejoras)
+        {
+            if (actual.Nombre == nombre)
+            {
+                return actual;
+            }
+        }
+        
+        return null;
+    }
 }

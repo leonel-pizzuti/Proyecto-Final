@@ -67,10 +67,10 @@ public class ControladorPartida
         controladorRondas.AlFinalizarRonda += ContinuarDespuesDeCombate;
     }
 
-    public void Iniciar()
+    public void Iniciar(int numeroRonda)
     {
         faseActual.Iniciar();
-        controladorRondas.Iniciar();
+        controladorRondas.Iniciar(numeroRonda);
     }
 
     public void Actualizar(float deltaTiempo)

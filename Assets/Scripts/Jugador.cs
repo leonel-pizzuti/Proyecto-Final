@@ -28,6 +28,11 @@ public class Jugador : Entidad
         DineroObtenidoEnRonda = 0;
     }
 
+    public void RestaurarDinero(int cantidad)
+    {
+        Dinero = cantidad;
+    }
+
     public void AplicarResultadoTrivia(ResultadoTrivia resultado)
     {
         if (resultado == ResultadoTrivia.SinResponder)

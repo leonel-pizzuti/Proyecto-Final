@@ -22,12 +22,17 @@ public class ProgresionRondas
 
     public void Reiniciar()
     {
-        NumeroRonda = 25;
+        NumeroRonda = 0;
     }
 
     public void Avanzar()
     {
         NumeroRonda++;
+    }
+
+    public void EstablecerNumeroRonda(int numeroRonda)
+    {
+        NumeroRonda = numeroRonda;
     }
 
     public float ObtenerDuracion()
