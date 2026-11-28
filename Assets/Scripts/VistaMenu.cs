@@ -51,6 +51,25 @@ public class VistaMenu
         creador.AgregarBoton("Continuar partida", () => AlContinuar?.Invoke(), 44f, hayPartidaGuardada);
     }
 
+    public void MostrarCargando(string mensaje)
+    {
+        string clave = $"Cargando|{mensaje}";
+        CreadorUI creador = Iniciar(clave, "Incremental Explosions", 620f, 420f);
+
+        if (creador == null)
+        {
+            return;
+        }
+
+        creador.AgregarTexto(
+            mensaje,
+            60f,
+            18,
+            FontStyle.Bold,
+            TextAnchor.MiddleCenter
+        );
+    }
+
     public void Ocultar()
     {
         FabricaUI.Destruir(panelActual);

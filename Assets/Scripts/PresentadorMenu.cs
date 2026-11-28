@@ -31,6 +31,11 @@ public class PresentadorMenu
         vista.Mostrar(hayPartidaGuardada(), mensaje);
     }
 
+    public void MostrarCargando(string mensaje)
+    {
+        vista.MostrarCargando(mensaje);
+    }
+
     public void Ocultar()
     {
         vista.Ocultar();

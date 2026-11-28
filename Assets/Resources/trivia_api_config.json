@@ -1,0 +1,7 @@
+{
+  "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "modelo": "gemini-3.1-flash-lite",
+  "apiKey": "",
+  "timeoutSegundos": 20,
+  "cantidadPreguntas": 50
+}

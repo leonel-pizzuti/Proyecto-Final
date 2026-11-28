@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -74,10 +75,14 @@ public class ControladorJuegoUnity : MonoBehaviour
     private ControladorPartida controladorPartida;
     private ServicioPartidaGuardada servicioPartidaGuardada;
     private PresentadorMenu presentadorMenu;
+    private CargadorPreguntasTrivia cargadorPreguntasTrivia;
+    private IProveedorPreguntasTrivia proveedorPreguntasTrivia;
+    private PresentadorTrivia presentadorTrivia;
     private float tiempoExplosion;
     private Text textoDinero;
     private bool partidaIniciada;
     private bool partidaFinalizadaGuardada;
+    private bool cargandoPreguntas;
 
     private void Start()
     {
@@ -141,13 +146,15 @@ public class ControladorJuegoUnity : MonoBehaviour
             rondaFinal
         );
 
-        BancoPreguntasTrivia bancoPreguntasTrivia = new CargadorPreguntasTrivia().Cargar();
+        cargadorPreguntasTrivia = new CargadorPreguntasTrivia();
+        BancoPreguntasTrivia bancoPreguntasTrivia = cargadorPreguntasTrivia.Cargar();
         VistaTrivia vistaTrivia = new VistaTrivia();
-        PresentadorTrivia presentadorTrivia = new PresentadorTrivia(
+        presentadorTrivia = new PresentadorTrivia(
             bancoPreguntasTrivia,
             jugador,
             vistaTrivia
         );
+        proveedorPreguntasTrivia = ProveedorPreguntasOpenAI.CrearDesdeRecursos();
 
         ProgresionRondas progresion = new ProgresionRondas(
             () => mejoraTiempo.ValorActual,
@@ -345,6 +352,82 @@ public class ControladorJuegoUnity : MonoBehaviour
     }
 
     private void IniciarNuevaPartida()
+    {
+        if (cargandoPreguntas)
+        {
+            return;
+        }
+
+        if (proveedorPreguntasTrivia == null || !proveedorPreguntasTrivia.EstaConfigurado)
+        {
+            ComenzarNuevaPartida();
+            return;
+        }
+
+        StartCoroutine(PrepararNuevaPartida());
+    }
+
+    private IEnumerator PrepararNuevaPartida()
+    {
+        cargandoPreguntas = true;
+        presentadorMenu.MostrarCargando("Obteniendo preguntas...");
+
+        BancoPreguntasJson bancoApi = null;
+        string errorApi = string.Empty;
+
+        yield return proveedorPreguntasTrivia.Obtener(
+            50,
+            banco => bancoApi = banco,
+            error => errorApi = error
+        );
+
+        string errorValidacion = string.Empty;
+        bool bancoValido = bancoApi != null &&
+            ValidadorPreguntasTrivia.EsValido(bancoApi, 50, out errorValidacion);
+
+        if (bancoValido)
+        {
+            Array.Sort(bancoApi.preguntas, (a, b) => a.ronda.CompareTo(b.ronda));
+
+            if (cargadorPreguntasTrivia.Guardar(bancoApi))
+            {
+                try
+                {
+                    presentadorTrivia.EstablecerBanco(cargadorPreguntasTrivia.Cargar());
+                }
+                catch (Exception excepcion)
+                {
+                    Debug.LogError(
+                        "No se pudo recargar el banco de preguntas actualizado: " +
+                        excepcion.Message
+                    );
+                }
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "No se pudo guardar el banco de preguntas actualizado. " +
+                    "Se usará el banco local."
+                );
+            }
+        }
+        else
+        {
+            string detalle = !string.IsNullOrWhiteSpace(errorApi)
+                ? errorApi
+                : errorValidacion;
+
+            Debug.LogWarning(
+                "No se pudieron obtener preguntas nuevas de la API. " +
+                "Se usará el banco local. " + detalle
+            );
+        }
+
+        cargandoPreguntas = false;
+        ComenzarNuevaPartida();
+    }
+
+    private void ComenzarNuevaPartida()
     {
         servicioPartidaGuardada.Eliminar();
         jugador.RestaurarDinero(0);

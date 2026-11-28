@@ -2,7 +2,7 @@ using System;
 
 public class PresentadorTrivia
 {
-    private readonly BancoPreguntasTrivia banco;
+    private BancoPreguntasTrivia banco;
     private readonly Jugador jugador;
     private readonly VistaTrivia vista;
     private EstadoTrivia estado;
@@ -22,6 +22,11 @@ public class PresentadorTrivia
         vista.AlNoParticipar += NoParticipar;
         vista.AlResponder += Responder;
         vista.AlContinuar += Continuar;
+    }
+
+    public void EstablecerBanco(BancoPreguntasTrivia nuevoBanco)
+    {
+        banco = nuevoBanco;
     }
 
     public void Configurar(int numeroRonda, int gananciasRonda, Action alContinuar)
