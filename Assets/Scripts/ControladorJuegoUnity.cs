@@ -20,6 +20,18 @@ public class ControladorJuegoUnity : MonoBehaviour
     [SerializeField] private int vidaEnemigoAvaro = 7;
     [SerializeField] private float velocidadEnemigoAvaro = 1.8f;
     [SerializeField] private GameObject prefabEnemigoAvaro = null;
+    [SerializeField] private int vidaEnemigoTanque = 20;
+    [SerializeField] private float velocidadEnemigoTanque = 0.6f;
+    [SerializeField] private GameObject prefabEnemigoTanque = null;
+    [SerializeField] private int vidaEnemigoFantasma = 10;
+    [SerializeField] private float velocidadEnemigoFantasma = 1.4f;
+    [SerializeField] private GameObject prefabEnemigoFantasma = null;
+    [SerializeField] private float duracionVisibleEnemigoFantasma = 3f;
+    [SerializeField] private float duracionInvisibleEnemigoFantasma = 2f;
+    [SerializeField] private int vidaEnemigoTeletransportador = 7;
+    [SerializeField] private float velocidadEnemigoTeletransportador = 1.2f;
+    [SerializeField] private GameObject prefabEnemigoTeletransportador = null;
+    [SerializeField] private float intervaloTeletransporteEnemigoTeletransportador = 3f;
     [SerializeField] private float duracionRonda = 20f;
     [SerializeField] private int enemigosBasePorHorda = 3;
     [SerializeField] private int incrementoEnemigosPorRonda = 1;
@@ -86,6 +98,25 @@ public class ControladorJuegoUnity : MonoBehaviour
                 velocidadEnemigoAvaro,
                 prefabEnemigoAvaro,
                 controladorMonedas
+            ),
+            new FabricaEnemigoTanqueUnity(
+                vidaEnemigoTanque,
+                velocidadEnemigoTanque,
+                prefabEnemigoTanque
+            ),
+            new FabricaEnemigoFantasmaUnity(
+                vidaEnemigoFantasma,
+                velocidadEnemigoFantasma,
+                prefabEnemigoFantasma,
+                duracionVisibleEnemigoFantasma,
+                duracionInvisibleEnemigoFantasma
+            ),
+            new FabricaEnemigoTeletransportadorUnity(
+                vidaEnemigoTeletransportador,
+                velocidadEnemigoTeletransportador,
+                prefabEnemigoTeletransportador,
+                intervaloTeletransporteEnemigoTeletransportador,
+                controladorAparicion
             )
         });
         progresionImpuestos = new ProgresionImpuestos(
@@ -348,9 +379,9 @@ public class ControladorJuegoUnity : MonoBehaviour
         presentadorExplosion.Explotar();
     }
 
-    private void GenerarMonedasAlrededor(Posicion posicion)
+    private void GenerarMonedasAlrededor(Posicion posicion, int radioBotin)
     {
-        foreach (Celda celda in controladorBotin.ObtenerCeldasAdyacentesVacias(posicion))
+        foreach (Celda celda in controladorBotin.ObtenerCeldasVaciasEnRadio(posicion, radioBotin))
         {
             ResultadoCreacionMoneda resultado = fabricaMoneda.Crear(celda, controladorMonedas);
 

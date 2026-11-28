@@ -226,7 +226,7 @@ GameObject:
   m_Component:
   - component: {fileID: 910963179}
   - component: {fileID: 910963178}
-  - component: {fileID: 910963180}
+  - component: {fileID: 910963181}
   m_Layer: 0
   m_Name: Jugador
   m_TagString: Untagged
@@ -301,7 +301,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!114 &910963180
+--- !u!114 &910963181
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -310,9 +310,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 910963177}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b0666e1ea956ae5d8647590f219fe19, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Script: {fileID: 11500000, guid: e8797f7d57a46a1468229b6129319104, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   intervaloExplosion: 1
   duracionExplosion: 0.2
   radioExplosion: 2
@@ -323,10 +323,22 @@ MonoBehaviour:
   prefabEnemigoBasico: {fileID: 9152946859210913291, guid: ee28d4134bcd74960aba9baf0e4d2cad, type: 3}
   vidaEnemigoEvasivo: 5
   velocidadEnemigoEvasivo: 1.6
-  prefabEnemigoEvasivo: {fileID: 3422789880090274368, guid: 9d8c83d8d084d4f7c877571d1e8cc30b, type: 3}
+  prefabEnemigoEvasivo: {fileID: 3422789880090274368, guid: 75a9ba00a849217448d9f0dea9c2976b, type: 3}
   vidaEnemigoAvaro: 7
   velocidadEnemigoAvaro: 1.8
-  prefabEnemigoAvaro: {fileID: 468551571951678233, guid: 85c2bc883979d5b6e96115f9ae4a3b37, type: 3}
+  prefabEnemigoAvaro: {fileID: 468551571951678233, guid: fc7e25a88f2ed064284d65818e511e01, type: 3}
+  vidaEnemigoTanque: 2
+  velocidadEnemigoTanque: 0.6
+  prefabEnemigoTanque: {fileID: 6790271216925127607, guid: 8de8d29f265172041ae4b70477f709dc, type: 3}
+  vidaEnemigoFantasma: 10
+  velocidadEnemigoFantasma: 1.4
+  prefabEnemigoFantasma: {fileID: 971378922481279899, guid: 8e2e130b9b8573b4a9ac07f7945f6bb7, type: 3}
+  duracionVisibleEnemigoFantasma: 3
+  duracionInvisibleEnemigoFantasma: 2
+  vidaEnemigoTeletransportador: 7
+  velocidadEnemigoTeletransportador: 1.2
+  prefabEnemigoTeletransportador: {fileID: 3622405690720853044, guid: baced90d0286e8a4ab85859ea490306a, type: 3}
+  intervaloTeletransporteEnemigoTeletransportador: 3
   duracionRonda: 20
   enemigosBasePorHorda: 3
   incrementoEnemigosPorRonda: 1

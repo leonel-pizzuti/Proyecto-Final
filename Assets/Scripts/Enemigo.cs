@@ -16,6 +16,11 @@ public abstract class Enemigo : Entidad
         get { return vida <= 0; }
     }
 
+    public virtual int RadioBotin
+    {
+        get { return 1; }
+    }
+
     public void AsignarPresentador(PresentadorEnemigo presentador)
     {
         presentadorEnemigo = presentador;
@@ -45,7 +50,7 @@ public abstract class Enemigo : Entidad
         return celda.EstaVacia() || celda.Contiene(this);
     }
 
-    public void ActualizarPosicion(float deltaTiempo)
+    public virtual void ActualizarPosicion(float deltaTiempo)
     {
         tiempoAcumulado += deltaTiempo;
         float intervalo = 1f / velocidad;

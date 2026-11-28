@@ -5,7 +5,7 @@ public abstract class PresentadorEnemigo : PresentadorEntidad
     protected Enemigo enemigo;
     protected VistaEntidadEnemigo vistaEnemigo;
     protected ControladorEnemigos controladorEnemigos;
-    protected Action<Posicion> alMorir;
+    protected Action<Posicion, int> alMorir;
 
     public void MoverEnemigo(Direccion direccion)
     {
@@ -20,11 +20,20 @@ public abstract class PresentadorEnemigo : PresentadorEntidad
         vistaEnemigo.ActualizarVista(enemigo.celda.posicion);
     }
 
+    public virtual void ActualizarVisibilidad(bool visible)
+    {
+    }
+
+    public virtual void Teletransportar()
+    {
+    }
+
     public void Morir()
     {
         Posicion posicion = enemigo.celda.posicion;
+        int radioBotin = enemigo.RadioBotin;
         Descartar();
-        alMorir?.Invoke(posicion);
+        alMorir?.Invoke(posicion, radioBotin);
     }
 
     public void Descartar()

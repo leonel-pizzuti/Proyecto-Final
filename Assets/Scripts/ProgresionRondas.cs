@@ -22,7 +22,7 @@ public class ProgresionRondas
 
     public void Reiniciar()
     {
-        NumeroRonda = 0;
+        NumeroRonda = 25;
     }
 
     public void Avanzar()

@@ -27,7 +27,7 @@ public class FabricaEnemigoAvaroUnity : IFabricaEnemigoUnity
     public ResultadoCreacionEnemigo Crear(Celda celda,
                                           ControladorEntidades controladorEntidades,
                                           ControladorEnemigos controladorEnemigos,
-                                          Action<Posicion> alMorir)
+                                          Action<Posicion, int> alMorir)
     {
         MovimientoAvaro movimiento = new MovimientoAvaro(controladorMonedas, controladorEntidades);
         EnemigoAvaro enemigo = new EnemigoAvaro(celda, vida, velocidad, movimiento);

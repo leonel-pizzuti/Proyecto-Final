@@ -1,0 +1,60 @@
+using System;
+using UnityEngine;
+
+public class FabricaEnemigoFantasmaUnity : IFabricaEnemigoUnity
+{
+    private readonly int vida;
+    private readonly float velocidad;
+    private readonly GameObject prefabEnemigoFantasma;
+    private readonly float duracionVisible;
+    private readonly float duracionInvisible;
+
+    public int RondaDesde
+    {
+        get { return 20; }
+    }
+
+    public FabricaEnemigoFantasmaUnity(int vida,
+                                       float velocidad,
+                                       GameObject prefabEnemigoFantasma,
+                                       float duracionVisible,
+                                       float duracionInvisible)
+    {
+        this.vida = vida;
+        this.velocidad = velocidad;
+        this.prefabEnemigoFantasma = prefabEnemigoFantasma;
+        this.duracionVisible = duracionVisible;
+        this.duracionInvisible = duracionInvisible;
+    }
+
+    public ResultadoCreacionEnemigo Crear(Celda celda,
+                                          ControladorEntidades controladorEntidades,
+                                          ControladorEnemigos controladorEnemigos,
+                                          Action<Posicion, int> alMorir)
+    {
+        EnemigoFantasma enemigo = new EnemigoFantasma(
+            celda,
+            vida,
+            velocidad,
+            new MovimientoAleatorio(),
+            duracionVisible,
+            duracionInvisible
+        );
+
+        GameObject objetoEnemigo = UnityEngine.Object.Instantiate(prefabEnemigoFantasma);
+        objetoEnemigo.name = "EnemigoFantasma";
+
+        VistaEnemigoFantasma vistaEnemigo = new VistaEnemigoFantasma(objetoEnemigo.transform);
+        PresentadorEnemigoFantasma presentadorEnemigo = new PresentadorEnemigoFantasma(
+            vistaEnemigo,
+            controladorEntidades,
+            enemigo,
+            controladorEnemigos,
+            alMorir
+        );
+
+        enemigo.AsignarPresentador(presentadorEnemigo);
+
+        return new ResultadoCreacionEnemigo(enemigo, presentadorEnemigo);
+    }
+}

@@ -6,7 +6,7 @@ public class PresentadorEnemigoBasico : PresentadorEnemigo
                                     ControladorEntidades controladorEntidades,
                                     EnemigoBasico enemigoBasico,
                                     ControladorEnemigos controladorEnemigos,
-                                    Action<Posicion> alMorir)
+                                    Action<Posicion, int> alMorir)
     {
         vistaEnemigo = vistaEnemigoBasico;
         this.controladorEntidades = controladorEntidades;

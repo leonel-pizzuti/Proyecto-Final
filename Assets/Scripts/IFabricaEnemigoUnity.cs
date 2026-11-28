@@ -7,5 +7,5 @@ public interface IFabricaEnemigoUnity
     ResultadoCreacionEnemigo Crear(Celda celda,
                                    ControladorEntidades controladorEntidades,
                                    ControladorEnemigos controladorEnemigos,
-                                   Action<Posicion> alMorir);
+                                   Action<Posicion, int> alMorir);
 }

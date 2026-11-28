@@ -1,15 +1,8 @@
+using System;
 using System.Collections.Generic;
 
 public class ControladorBotin
 {
-    private static readonly Direccion[] DireccionesAdyacentes =
-    {
-        Direccion.Arriba,
-        Direccion.Abajo,
-        Direccion.Izquierda,
-        Direccion.Derecha
-    };
-
     private readonly Grilla grilla;
 
     public ControladorBotin(Grilla grilla)
@@ -17,17 +10,25 @@ public class ControladorBotin
         this.grilla = grilla;
     }
 
-    public List<Celda> ObtenerCeldasAdyacentesVacias(Posicion posicion)
+    public List<Celda> ObtenerCeldasVaciasEnRadio(Posicion posicion, int radio)
     {
         List<Celda> celdas = new List<Celda>();
 
-        foreach (Direccion direccion in DireccionesAdyacentes)
+        for (int x = posicion.X - radio; x <= posicion.X + radio; x++)
         {
-            Celda celda = grilla.ObtenerCelda(posicion.X + direccion.dx, posicion.Y + direccion.dy);
-
-            if (celda != null && celda.EstaVacia())
+            for (int y = posicion.Y - radio; y <= posicion.Y + radio; y++)
             {
-                celdas.Add(celda);
+                int distancia = Math.Abs(x - posicion.X) + Math.Abs(y - posicion.Y);
+
+                if (distancia != 0 && distancia <= radio)
+                {
+                    Celda celda = grilla.ObtenerCelda(x, y);
+
+                    if (celda != null && celda.EstaVacia())
+                    {
+                        celdas.Add(celda);
+                    }    
+                }
             }
         }
 

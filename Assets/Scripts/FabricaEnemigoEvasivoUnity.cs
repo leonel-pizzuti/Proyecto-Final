@@ -27,7 +27,7 @@ public class FabricaEnemigoEvasivoUnity : IFabricaEnemigoUnity
     public ResultadoCreacionEnemigo Crear(Celda celda,
                                           ControladorEntidades controladorEntidades,
                                           ControladorEnemigos controladorEnemigos,
-                                          Action<Posicion> alMorir)
+                                          Action<Posicion, int> alMorir)
     {
         MovimientoEvasivo movimiento = new MovimientoEvasivo(
             obtenerPosicionJugador,
