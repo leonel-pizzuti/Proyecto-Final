@@ -470,6 +470,12 @@ MonoBehaviour:
   velocidadEnemigoTeletransportador: 1.2
   prefabEnemigoTeletransportador: {fileID: 3622405690720853044, guid: baced90d0286e8a4ab85859ea490306a, type: 3}
   intervaloTeletransporteEnemigoTeletransportador: 3
+  vidaEnemigoMuerte: 8
+  velocidadEnemigoMuerte: 1.5
+  prefabEnemigoMuerte: {fileID: 2942158848489028929, guid: 161de24893896464284445b99a865007, type: 3}
+  vidaEnemigoDiablo: 2
+  velocidadEnemigoDiablo: 2.4
+  prefabEnemigoDiablo: {fileID: 7578460917089696210, guid: 366cb3d9384f5cd4991e8e63edfc3872, type: 3}
   duracionRonda: 20
   enemigosBasePorHorda: 3
   incrementoEnemigosPorRonda: 1

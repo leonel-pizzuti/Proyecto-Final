@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class ControladorJuegoUnity : MonoBehaviour
 {
@@ -34,6 +33,12 @@ public class ControladorJuegoUnity : MonoBehaviour
     [SerializeField] private float velocidadEnemigoTeletransportador = 1.2f;
     [SerializeField] private GameObject prefabEnemigoTeletransportador = null;
     [SerializeField] private float intervaloTeletransporteEnemigoTeletransportador = 3f;
+    [SerializeField] private int vidaEnemigoMuerte = 8;
+    [SerializeField] private float velocidadEnemigoMuerte = 1.5f;
+    [SerializeField] private GameObject prefabEnemigoMuerte = null;
+    [SerializeField] private int vidaEnemigoDiablo = 2;
+    [SerializeField] private float velocidadEnemigoDiablo = 2.4f;
+    [SerializeField] private GameObject prefabEnemigoDiablo = null;
     [SerializeField] private float duracionRonda = 20f;
     [SerializeField] private int enemigosBasePorHorda = 3;
     [SerializeField] private int incrementoEnemigosPorRonda = 1;
@@ -61,6 +66,7 @@ public class ControladorJuegoUnity : MonoBehaviour
     private IFabricaMonedaUnity fabricaMonedaBronce;
     private IFabricaMonedaUnity fabricaMonedaPlata;
     private IFabricaMonedaUnity fabricaMonedaOro;
+    private IFabricaEnemigoUnity fabricaDiablo;
     private ControladorEnemigos controladorEnemigos;
     private Jugador jugador;
     private PresentadorJugador presentadorJugador;
@@ -78,14 +84,16 @@ public class ControladorJuegoUnity : MonoBehaviour
     private ControladorPartida controladorPartida;
     private ServicioPartidaGuardada servicioPartidaGuardada;
     private PresentadorMenu presentadorMenu;
+    private PresentadorPausa presentadorPausa;
     private CargadorPreguntasTrivia cargadorPreguntasTrivia;
     private IProveedorPreguntasTrivia proveedorPreguntasTrivia;
     private PresentadorTrivia presentadorTrivia;
+    private readonly List<Posicion> posicionesGeneracionDiablos = new List<Posicion>();
     private float tiempoExplosion;
-    private Text textoDinero;
     private bool partidaIniciada;
     private bool partidaFinalizadaGuardada;
     private bool cargandoPreguntas;
+    private bool pausado;
 
     private void Start()
     {
@@ -98,6 +106,12 @@ public class ControladorJuegoUnity : MonoBehaviour
         fabricaMonedaBronce = new FabricaMonedaBronceUnity();
         fabricaMonedaPlata = new FabricaMonedaPlataUnity();
         fabricaMonedaOro = new FabricaMonedaOroUnity();
+        fabricaDiablo = new FabricaEnemigoDiabloUnity(
+            vidaEnemigoDiablo,
+            velocidadEnemigoDiablo,
+            prefabEnemigoDiablo,
+            fabricaMonedaPlata
+        );
         catalogoEnemigos = new CatalogoEnemigos(new List<IFabricaEnemigoUnity>
         {
             new FabricaEnemigoBasicoUnity(
@@ -141,6 +155,12 @@ public class ControladorJuegoUnity : MonoBehaviour
                 intervaloTeletransporteEnemigoTeletransportador,
                 controladorAparicion,
                 fabricaMonedaOro
+            ),
+            new FabricaEnemigoMuerteUnity(
+                vidaEnemigoMuerte,
+                velocidadEnemigoMuerte,
+                prefabEnemigoMuerte,
+                EncolarGeneracionDiablos
             )
         });
         progresionImpuestos = new ProgresionImpuestos(
@@ -151,7 +171,6 @@ public class ControladorJuegoUnity : MonoBehaviour
 
         CrearJugador();
         CrearTienda();
-        CrearHud();
 
         servicioPartidaGuardada = new ServicioPartidaGuardada(
             new RepositorioPartidaPlayerPrefs(),
@@ -179,7 +198,7 @@ public class ControladorJuegoUnity : MonoBehaviour
         );
 
         controladorRondas = new ControladorRondas(progresion, controladorEnemigos);
-        presentadorRonda = new PresentadorRonda(controladorRondas, controladorEnemigos, new VistaRonda());
+        presentadorRonda = new PresentadorRonda(controladorRondas, presentadorJugador, new VistaRonda());
 
         FaseCombate faseCombate = new FaseCombate(
             controladorRondas,
@@ -236,6 +255,11 @@ public class ControladorJuegoUnity : MonoBehaviour
             IniciarNuevaPartida,
             ContinuarPartidaGuardada
         );
+        presentadorPausa = new PresentadorPausa(
+            new VistaPausa(),
+            ReanudarPartida,
+            VolverAlMenuPrincipal
+        );
         presentadorMenu.Mostrar();
     }
 
@@ -280,6 +304,11 @@ public class ControladorJuegoUnity : MonoBehaviour
             return;
         }
 
+        if (pausado)
+        {
+            return;
+        }
+
         if (controladorPartida.PermiteEntradaJugador)
         {
             ProcesarEntradaJugador();
@@ -288,7 +317,6 @@ public class ControladorJuegoUnity : MonoBehaviour
         controladorPartida.Actualizar(Time.deltaTime);
         controladorMonedas.ActualizarAnimaciones(Time.deltaTime);
         presentadorRonda.ActualizarVista();
-        textoDinero.text = $"Dinero: {presentadorJugador.ObtenerDinero()}";
         controladorPartida.ActualizarVista();
 
         if (controladorPartida.EstaFinalizada && !partidaFinalizadaGuardada)
@@ -296,25 +324,6 @@ public class ControladorJuegoUnity : MonoBehaviour
             servicioPartidaGuardada.Eliminar();
             partidaFinalizadaGuardada = true;
         }
-    }
-
-    private void CrearHud()
-    {
-        textoDinero = FabricaUI.CrearTexto(
-            FabricaUI.ObtenerLienzo().transform,
-            string.Empty,
-            18,
-            FontStyle.Bold,
-            TextAnchor.UpperLeft
-        );
-
-        RectTransform rect = textoDinero.rectTransform;
-        rect.anchorMin = new Vector2(0f, 1f);
-        rect.anchorMax = new Vector2(0f, 1f);
-        rect.pivot = new Vector2(0f, 1f);
-        rect.anchoredPosition = new Vector2(10f, -35f);
-        rect.sizeDelta = new Vector2(300f, 30f);
-        textoDinero.gameObject.SetActive(false);
     }
 
     private void CrearJugador()
@@ -471,7 +480,7 @@ public class ControladorJuegoUnity : MonoBehaviour
             mejora.EstablecerNivel(0);
         }
 
-        IniciarPartida(1);
+        IniciarPartida(31);
     }
 
     private void ContinuarPartidaGuardada()
@@ -487,9 +496,10 @@ public class ControladorJuegoUnity : MonoBehaviour
 
     private void IniciarPartida(int rondaActual)
     {
+        pausado = false;
+        posicionesGeneracionDiablos.Clear();
         PrepararJugador();
         presentadorMenu.Ocultar();
-        textoDinero.gameObject.SetActive(true);
         partidaIniciada = true;
         partidaFinalizadaGuardada = false;
         controladorPartida.Iniciar(rondaActual);
@@ -550,6 +560,36 @@ public class ControladorJuegoUnity : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    private void AlternarPausa()
+    {
+        if (pausado)
+        {
+            ReanudarPartida();
+            return;
+        }
+
+        PausarPartida();
+    }
+
+    private void PausarPartida()
+    {
+        pausado = true;
+        presentadorPausa.Mostrar();
+    }
+
+    private void ReanudarPartida()
+    {
+        pausado = false;
+        presentadorPausa.Ocultar();
+    }
+
+    private void VolverAlMenuPrincipal()
+    {
+        pausado = false;
+        presentadorPausa.Ocultar();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
     private void IniciarHorda(int cantidadEnemigos)
     {
         for (int i = 0; i < cantidadEnemigos; i++)
@@ -571,7 +611,13 @@ public class ControladorJuegoUnity : MonoBehaviour
 
         IFabricaMonedaUnity fabricaMonedaBotin = fabrica.FabricaMonedaBotin;
         Action<Posicion, int> alMorir = (posicion, radioBotin) =>
-            GenerarMonedasAlrededor(posicion, radioBotin, fabricaMonedaBotin);
+                GenerarMonedasAlrededor(posicion, radioBotin, fabricaMonedaBotin);
+
+        /*if (fabricaMonedaBotin != null)
+        {
+            alMorir = (posicion, radioBotin) =>
+                GenerarMonedasAlrededor(posicion, radioBotin, fabricaMonedaBotin);
+        }*/
 
         ResultadoCreacionEnemigo resultado = fabrica.Crear(
             celda,
@@ -608,6 +654,8 @@ public class ControladorJuegoUnity : MonoBehaviour
             tiempoExplosion -= intervalo;
             CrearExplosion();
         }
+
+        ProcesarGeneracionDiablos();
     }
 
     private void CrearExplosion()
@@ -637,14 +685,67 @@ public class ControladorJuegoUnity : MonoBehaviour
 
     private void GenerarMonedasAlrededor(Posicion posicion,
                                          int radioBotin,
-                                         IFabricaMonedaUnity fabricaMoneda)
+                                         IFabricaMonedaUnity fabricaMoneda,
+                                         int cantidadMaxima = int.MaxValue)
     {
-        foreach (Celda celda in controladorBotin.ObtenerCeldasVaciasEnRadio(posicion, radioBotin))
+        List<Celda> celdas = controladorBotin.ObtenerCeldasVaciasEnRadio(posicion, radioBotin);
+        int cantidad = Math.Min(cantidadMaxima, celdas.Count);
+
+        for (int i = 0; i < cantidad; i++)
         {
+            Celda celda = celdas[i];
             ResultadoCreacionMoneda resultado = fabricaMoneda.Crear(celda, controladorMonedas);
 
             celda.AgregarEntidad(resultado.Moneda);
             controladorMonedas.Registrar(resultado.Moneda);
+            resultado.Presentador.ActualizarVista();
+        }
+    }
+
+    private void EncolarGeneracionDiablos(Posicion posicion)
+    {
+        posicionesGeneracionDiablos.Add(posicion);
+    }
+
+    private void ProcesarGeneracionDiablos()
+    {
+        if (posicionesGeneracionDiablos.Count == 0)
+        {
+            return;
+        }
+
+        List<Posicion> pendientes = new List<Posicion>(posicionesGeneracionDiablos);
+        posicionesGeneracionDiablos.Clear();
+
+        foreach (Posicion posicion in pendientes)
+        {
+            GenerarDiablos(posicion);
+        }
+    }
+
+    private void GenerarDiablos(Posicion posicion)
+    {
+        List<Celda> celdas = controladorAparicion.ObtenerCeldasLibresCercanas(posicion, 2);
+
+        foreach (Celda celda in celdas)
+        {
+            Action<Posicion, int> alMorir = (posicionMuerte, _) =>
+                GenerarMonedasAlrededor(
+                    posicionMuerte,
+                    2,
+                    fabricaDiablo.FabricaMonedaBotin,
+                    2
+                );
+
+            ResultadoCreacionEnemigo resultado = fabricaDiablo.Crear(
+                celda,
+                controladorEntidades,
+                controladorEnemigos,
+                alMorir
+            );
+
+            celda.AgregarEntidad(resultado.Enemigo);
+            controladorEnemigos.AgregarEnemigo(resultado.Enemigo);
             resultado.Presentador.ActualizarVista();
         }
     }
@@ -666,6 +767,9 @@ public class ControladorJuegoUnity : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
         {
             vistaJugador.MoverDerecha();
+        } else if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            AlternarPausa();
         }
     }
 }

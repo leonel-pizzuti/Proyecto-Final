@@ -28,7 +28,7 @@ public abstract class PresentadorEnemigo : PresentadorEntidad
     {
     }
 
-    public void Morir()
+    public virtual void Morir()
     {
         Posicion posicion = enemigo.celda.posicion;
         int radioBotin = enemigo.RadioBotin;
