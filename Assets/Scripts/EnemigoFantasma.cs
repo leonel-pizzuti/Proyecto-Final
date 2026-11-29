@@ -18,7 +18,7 @@ public class EnemigoFantasma : Enemigo
                            float duracionInvisible)
     {
         this.celda = celda;
-        this.vida = vida;
+        InicializarVida(vida);
         this.velocidad = velocidad;
         this.estrategia = estrategia;
         this.duracionVisible = duracionVisible;

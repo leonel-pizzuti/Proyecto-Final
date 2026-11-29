@@ -7,52 +7,62 @@ using UnityEngine.SceneManagement;
 public class ControladorJuegoUnity : MonoBehaviour
 {
     [SerializeField] private float intervaloExplosion = 1f;
-    [SerializeField] private float duracionExplosion = 0.2f;
-    [SerializeField] private int radioExplosion = 2;
+    [SerializeField] private float duracionExplosion = 0.35f;
+    [SerializeField] private int radioExplosion = 1;
     [SerializeField] private int danioExplosion = 1;
     [SerializeField] private GameObject prefabBloqueExplosion = null;
     [SerializeField] private GameObject prefabJugador = null;
-    [SerializeField] private int vidaEnemigoBasico = 3;
+    [SerializeField] private int vidaEnemigoBasico = 4;
     [SerializeField] private float velocidadEnemigoBasico = 1f;
     [SerializeField] private GameObject prefabEnemigoBasico = null;
-    [SerializeField] private int vidaEnemigoEvasivo = 5;
+    [SerializeField] private int vidaEnemigoEvasivo = 6;
     [SerializeField] private float velocidadEnemigoEvasivo = 1.6f;
     [SerializeField] private GameObject prefabEnemigoEvasivo = null;
-    [SerializeField] private int vidaEnemigoAvaro = 7;
-    [SerializeField] private float velocidadEnemigoAvaro = 1.8f;
+    [SerializeField] private int vidaEnemigoAvaro = 9;
+    [SerializeField] private float velocidadEnemigoAvaro = 1.6f;
     [SerializeField] private GameObject prefabEnemigoAvaro = null;
-    [SerializeField] private int vidaEnemigoTanque = 20;
-    [SerializeField] private float velocidadEnemigoTanque = 0.6f;
+    [SerializeField] private int vidaEnemigoTanque = 26;
+    [SerializeField] private float velocidadEnemigoTanque = 0.55f;
     [SerializeField] private GameObject prefabEnemigoTanque = null;
-    [SerializeField] private int vidaEnemigoFantasma = 10;
+    [SerializeField] private int vidaEnemigoFantasma = 14;
     [SerializeField] private float velocidadEnemigoFantasma = 1.4f;
     [SerializeField] private GameObject prefabEnemigoFantasma = null;
     [SerializeField] private float duracionVisibleEnemigoFantasma = 3f;
     [SerializeField] private float duracionInvisibleEnemigoFantasma = 2f;
-    [SerializeField] private int vidaEnemigoTeletransportador = 7;
-    [SerializeField] private float velocidadEnemigoTeletransportador = 1.2f;
+    [SerializeField] private int vidaEnemigoTeletransportador = 12;
+    [SerializeField] private float velocidadEnemigoTeletransportador = 1.1f;
     [SerializeField] private GameObject prefabEnemigoTeletransportador = null;
-    [SerializeField] private float intervaloTeletransporteEnemigoTeletransportador = 3f;
-    [SerializeField] private int vidaEnemigoMuerte = 8;
-    [SerializeField] private float velocidadEnemigoMuerte = 1.5f;
+    [SerializeField] private float intervaloTeletransporteEnemigoTeletransportador = 4f;
+    [SerializeField] private int vidaEnemigoCurandero = 14;
+    [SerializeField] private float velocidadEnemigoCurandero = 1.2f;
+    [SerializeField] private GameObject prefabEnemigoCurandero = null;
+    [SerializeField] private float intervaloCuracionCurandero = 3f;
+    [SerializeField] private int vidaEnemigoMuerte = 18;
+    [SerializeField] private float velocidadEnemigoMuerte = 1.3f;
     [SerializeField] private GameObject prefabEnemigoMuerte = null;
-    [SerializeField] private int vidaEnemigoDiablo = 2;
-    [SerializeField] private float velocidadEnemigoDiablo = 2.4f;
+    [SerializeField] private int vidaEnemigoDiablo = 5;
+    [SerializeField] private float velocidadEnemigoDiablo = 2.2f;
     [SerializeField] private GameObject prefabEnemigoDiablo = null;
+    [SerializeField] private int vidaEnemigoBoss = 40;
+    [SerializeField] private float velocidadEnemigoBoss = 0.7f;
+    [SerializeField] private GameObject prefabEnemigoBoss = null;
+    [SerializeField] private GameObject prefabExplosionBoss = null;
+    [SerializeField] private int radioExplosionBoss = 2;
+    [SerializeField] private int danioExplosionBoss = 10;
     [SerializeField] private float duracionRonda = 20f;
     [SerializeField] private int enemigosBasePorHorda = 3;
     [SerializeField] private int incrementoEnemigosPorRonda = 1;
-    [SerializeField] private int maximoEnemigosPorHorda = 10;
-    [SerializeField] private float incrementoTiempoRonda = 5f;
-    [SerializeField] private float reduccionIntervaloExplosion = 0.1f;
-    [SerializeField] private float intervaloMinimoExplosion = 0.2f;
+    [SerializeField] private int maximoEnemigosPorHorda = 16;
+    [SerializeField] private float incrementoTiempoRonda = 3f;
+    [SerializeField] private float reduccionIntervaloExplosion = 0.08f;
+    [SerializeField] private float intervaloMinimoExplosion = 0.4f;
     [SerializeField] private int incrementoRadioExplosion = 1;
     [SerializeField] private int incrementoDanioExplosion = 1;
     [SerializeField] private float suerteBase = 0f;
-    [SerializeField] private float incrementoSuerte = 0.05f;
-    [SerializeField] private float suerteMaxima = 0.5f;
-    [SerializeField] private int impuestoBase = 100;
-    [SerializeField] private float factorAumentoImpuesto = 1.5f;
+    [SerializeField] private float incrementoSuerte = 0.04f;
+    [SerializeField] private float suerteMaxima = 0.3f;
+    [SerializeField] private int impuestoBase = 150;
+    [SerializeField] private float factorAumentoImpuesto = 1.22f;
     [SerializeField] private int rondasEntreImpuestos = 5;
     [SerializeField] private int rondaFinal = 50;
 
@@ -89,6 +99,7 @@ public class ControladorJuegoUnity : MonoBehaviour
     private IProveedorPreguntasTrivia proveedorPreguntasTrivia;
     private PresentadorTrivia presentadorTrivia;
     private readonly List<Posicion> posicionesGeneracionDiablos = new List<Posicion>();
+    private readonly List<Posicion> posicionesExplosionBoss = new List<Posicion>();
     private float tiempoExplosion;
     private bool partidaIniciada;
     private bool partidaFinalizadaGuardada;
@@ -148,6 +159,13 @@ public class ControladorJuegoUnity : MonoBehaviour
                 duracionInvisibleEnemigoFantasma,
                 fabricaMonedaPlata
             ),
+            new FabricaEnemigoCuranderoUnity(
+                vidaEnemigoCurandero,
+                velocidadEnemigoCurandero,
+                prefabEnemigoCurandero,
+                intervaloCuracionCurandero,
+                GenerarBotinCurandero
+            ),
             new FabricaEnemigoTeletransportadorUnity(
                 vidaEnemigoTeletransportador,
                 velocidadEnemigoTeletransportador,
@@ -161,6 +179,12 @@ public class ControladorJuegoUnity : MonoBehaviour
                 velocidadEnemigoMuerte,
                 prefabEnemigoMuerte,
                 EncolarGeneracionDiablos
+            ),
+            new FabricaEnemigoBossUnity(
+                vidaEnemigoBoss,
+                velocidadEnemigoBoss,
+                prefabEnemigoBoss,
+                EncolarExplosionBoss
             )
         });
         progresionImpuestos = new ProgresionImpuestos(
@@ -358,17 +382,18 @@ public class ControladorJuegoUnity : MonoBehaviour
 
     private void CrearTienda()
     {
-        mejoraRadio = new MejoraRadio(radioExplosion, incrementoRadioExplosion, 20, 1.6);
-        mejoraTiempo = new MejoraTiempo(duracionRonda, incrementoTiempoRonda, 25, 1.7);
+        mejoraRadio = new MejoraRadio(radioExplosion, incrementoRadioExplosion, 120, 1.6, 4);
+        mejoraTiempo = new MejoraTiempo(duracionRonda, incrementoTiempoRonda, 100, 1.35, 10);
         mejoraVelocidad = new MejoraVelocidad(
             intervaloExplosion,
             reduccionIntervaloExplosion,
             intervaloMinimoExplosion,
-            30,
-            1.8
+            110,
+            1.4,
+            8
         );
-        mejoraDanio = new MejoraDanio(danioExplosion, incrementoDanioExplosion, 35, 1.9);
-        mejoraSuerte = new MejoraSuerte(suerteBase, incrementoSuerte, suerteMaxima, 40, 2.0);
+        mejoraDanio = new MejoraDanio(danioExplosion, incrementoDanioExplosion, 140, 1.4, 9);
+        mejoraSuerte = new MejoraSuerte(suerteBase, incrementoSuerte, suerteMaxima, 120, 1.4, 8);
 
         tienda = new Tienda(new List<Mejora>
         {
@@ -480,7 +505,7 @@ public class ControladorJuegoUnity : MonoBehaviour
             mejora.EstablecerNivel(0);
         }
 
-        IniciarPartida(31);
+        IniciarPartida(1);
     }
 
     private void ContinuarPartidaGuardada()
@@ -498,6 +523,7 @@ public class ControladorJuegoUnity : MonoBehaviour
     {
         pausado = false;
         posicionesGeneracionDiablos.Clear();
+        posicionesExplosionBoss.Clear();
         PrepararJugador();
         presentadorMenu.Ocultar();
         partidaIniciada = true;
@@ -655,6 +681,7 @@ public class ControladorJuegoUnity : MonoBehaviour
             CrearExplosion();
         }
 
+        ProcesarExplosionesBoss();
         ProcesarGeneracionDiablos();
     }
 
@@ -670,13 +697,19 @@ public class ControladorJuegoUnity : MonoBehaviour
             danio *= 2;
         }
 
-        Explosion explosion = new Explosion(celda, mejoraRadio.ValorActual, danio);
+        Explosion explosion = new Explosion(
+            celda,
+            mejoraRadio.ValorActual,
+            danio,
+            FormaExplosion.Cruz
+        );
 
         GameObject objetoExplosion = new GameObject("Explosion");
         VistaExplosion vistaExplosion = new VistaExplosion(
             objetoExplosion.transform,
             duracionExplosion,
-            prefabBloqueExplosion
+            prefabBloqueExplosion,
+            FormaExplosion.Cruz
         );
         PresentadorExplosion presentadorExplosion = new PresentadorExplosion(explosion, vistaExplosion, grilla);
 
@@ -721,6 +754,58 @@ public class ControladorJuegoUnity : MonoBehaviour
         {
             GenerarDiablos(posicion);
         }
+    }
+
+    private void EncolarExplosionBoss(Posicion posicion)
+    {
+        posicionesExplosionBoss.Add(posicion);
+    }
+
+    private void ProcesarExplosionesBoss()
+    {
+        while (posicionesExplosionBoss.Count > 0)
+        {
+            Posicion posicion = posicionesExplosionBoss[0];
+            posicionesExplosionBoss.RemoveAt(0);
+            CrearExplosionBoss(posicion);
+        }
+    }
+
+    private void CrearExplosionBoss(Posicion posicion)
+    {
+        Celda celda = grilla.ObtenerCelda(posicion.X, posicion.Y);
+
+        if (celda == null)
+        {
+            return;
+        }
+
+        Explosion explosion = new Explosion(
+            celda,
+            radioExplosionBoss,
+            danioExplosionBoss,
+            FormaExplosion.Cuadrada
+        );
+
+        GameObject objetoExplosion = new GameObject("ExplosionBoss");
+        VistaExplosion vistaExplosion = new VistaExplosion(
+            objetoExplosion.transform,
+            duracionExplosion,
+            prefabExplosionBoss,
+            FormaExplosion.Cuadrada
+        );
+        PresentadorExplosion presentadorExplosion = new PresentadorExplosion(
+            explosion,
+            vistaExplosion,
+            grilla
+        );
+
+        presentadorExplosion.Explotar();
+    }
+
+    private void GenerarBotinCurandero(Posicion posicion)
+    {
+        GenerarMonedasAlrededor(posicion, 2, fabricaMonedaOro, 4);
     }
 
     private void GenerarDiablos(Posicion posicion)

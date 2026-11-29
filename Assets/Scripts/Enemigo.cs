@@ -1,6 +1,7 @@
 public abstract class Enemigo : Entidad
 {
     protected int vida;
+    protected int vidaMaxima;
     protected float tiempoAcumulado;
     protected float velocidad;
     protected PresentadorEnemigo presentadorEnemigo;
@@ -9,6 +10,11 @@ public abstract class Enemigo : Entidad
     public int Vida
     {
         get { return vida; }
+    }
+
+    public int VidaMaxima
+    {
+        get { return vidaMaxima; }
     }
 
     public bool EstaMuerto
@@ -26,6 +32,12 @@ public abstract class Enemigo : Entidad
         presentadorEnemigo = presentador;
     }
 
+    protected void InicializarVida(int vidaInicial)
+    {
+        vida = vidaInicial;
+        vidaMaxima = vidaInicial;
+    }
+
     public void Descartar()
     {
         presentadorEnemigo.Descartar();
@@ -36,13 +48,32 @@ public abstract class Enemigo : Entidad
         if (!EstaMuerto)
         {
             vida -= cantidad;
-            
+            presentadorEnemigo.MostrarDanio(cantidad);
+
             if(vida <= 0)
             {
                 vida = 0;
                 presentadorEnemigo.Morir();
             }
         }
+    }
+
+    public void RecibirCuracion(int cantidad)
+    {
+        if (EstaMuerto || vida >= vidaMaxima)
+        {
+            return;
+        }
+
+        int curacion = cantidad;
+
+        if (vida + curacion > vidaMaxima)
+        {
+            curacion = vidaMaxima - vida;
+        }
+
+        vida += curacion;
+        presentadorEnemigo.MostrarCuracion(curacion);
     }
 
     public override bool PuedeMoverseA(Celda celda)

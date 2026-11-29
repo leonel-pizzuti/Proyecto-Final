@@ -20,6 +20,20 @@ public abstract class PresentadorEnemigo : PresentadorEntidad
         vistaEnemigo.ActualizarVista(enemigo.celda.posicion);
     }
 
+    public void MostrarDanio(int cantidad)
+    {
+        vistaEnemigo.MostrarDanio(cantidad);
+    }
+
+    public void MostrarCuracion(int cantidad)
+    {
+        vistaEnemigo.MostrarCuracion(cantidad);
+    }
+
+    public virtual void Curar()
+    {
+    }
+
     public virtual void ActualizarVisibilidad(bool visible)
     {
     }

@@ -8,8 +8,8 @@ public class MejoraDanio : Mejora
         get { return valorBase + Nivel * incremento; }
     }
 
-    public MejoraDanio(int valorBase, int incremento, int precioBase, double factorPrecio)
-        : base("Daño", precioBase, factorPrecio)
+    public MejoraDanio(int valorBase, int incremento, int precioBase, double factorPrecio, int nivelMaximo)
+        : base("Daño", precioBase, factorPrecio, nivelMaximo)
     {
         this.valorBase = valorBase;
         this.incremento = incremento;

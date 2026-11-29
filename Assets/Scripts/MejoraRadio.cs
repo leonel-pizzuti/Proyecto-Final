@@ -8,8 +8,8 @@ public class MejoraRadio : Mejora
         get { return valorBase + Nivel * incremento; }
     }
 
-    public MejoraRadio(int valorBase, int incremento, int precioBase, double factorPrecio)
-        : base("Radio", precioBase, factorPrecio)
+    public MejoraRadio(int valorBase, int incremento, int precioBase, double factorPrecio, int nivelMaximo)
+        : base("Radio", precioBase, factorPrecio, nivelMaximo)
     {
         this.valorBase = valorBase;
         this.incremento = incremento;

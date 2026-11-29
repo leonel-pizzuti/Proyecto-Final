@@ -11,8 +11,8 @@ public class MejoraVelocidad : Mejora
         get { return Math.Max(minimo, valorBase - Nivel * reduccion); }
     }
 
-    public MejoraVelocidad(float valorBase, float reduccion, float minimo, int precioBase, double factorPrecio)
-        : base("Velocidad", precioBase, factorPrecio)
+    public MejoraVelocidad(float valorBase, float reduccion, float minimo, int precioBase, double factorPrecio, int nivelMaximo)
+        : base("Velocidad", precioBase, factorPrecio, nivelMaximo)
     {
         this.valorBase = valorBase;
         this.reduccion = reduccion;

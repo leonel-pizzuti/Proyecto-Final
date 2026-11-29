@@ -8,8 +8,8 @@ public class MejoraTiempo : Mejora
         get { return valorBase + Nivel * incremento; }
     }
 
-    public MejoraTiempo(float valorBase, float incremento, int precioBase, double factorPrecio)
-        : base("Tiempo", precioBase, factorPrecio)
+    public MejoraTiempo(float valorBase, float incremento, int precioBase, double factorPrecio, int nivelMaximo)
+        : base("Tiempo", precioBase, factorPrecio, nivelMaximo)
     {
         this.valorBase = valorBase;
         this.incremento = incremento;

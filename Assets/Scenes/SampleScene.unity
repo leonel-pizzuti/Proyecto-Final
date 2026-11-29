@@ -444,52 +444,62 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   intervaloExplosion: 1
-  duracionExplosion: 0.2
-  radioExplosion: 2
+  duracionExplosion: 0.35
+  radioExplosion: 1
   danioExplosion: 1
   prefabBloqueExplosion: {fileID: 8830983501484454425, guid: fc761fd7697c8b51b81c0fdb513be951, type: 3}
   prefabJugador: {fileID: 7694110963625949751, guid: 9d5fa1d3c3c63564fa2bc102c037822d, type: 3}
-  vidaEnemigoBasico: 3
+  vidaEnemigoBasico: 4
   velocidadEnemigoBasico: 1
   prefabEnemigoBasico: {fileID: 9152946859210913291, guid: ee28d4134bcd74960aba9baf0e4d2cad, type: 3}
-  vidaEnemigoEvasivo: 5
+  vidaEnemigoEvasivo: 6
   velocidadEnemigoEvasivo: 1.6
   prefabEnemigoEvasivo: {fileID: 3422789880090274368, guid: 75a9ba00a849217448d9f0dea9c2976b, type: 3}
-  vidaEnemigoAvaro: 7
-  velocidadEnemigoAvaro: 1.8
+  vidaEnemigoAvaro: 9
+  velocidadEnemigoAvaro: 1.6
   prefabEnemigoAvaro: {fileID: 468551571951678233, guid: fc7e25a88f2ed064284d65818e511e01, type: 3}
-  vidaEnemigoTanque: 20
-  velocidadEnemigoTanque: 0.6
+  vidaEnemigoTanque: 26
+  velocidadEnemigoTanque: 0.55
   prefabEnemigoTanque: {fileID: 6790271216925127607, guid: 8de8d29f265172041ae4b70477f709dc, type: 3}
-  vidaEnemigoFantasma: 10
+  vidaEnemigoFantasma: 14
   velocidadEnemigoFantasma: 1.4
   prefabEnemigoFantasma: {fileID: 971378922481279899, guid: 8e2e130b9b8573b4a9ac07f7945f6bb7, type: 3}
   duracionVisibleEnemigoFantasma: 3
   duracionInvisibleEnemigoFantasma: 2
-  vidaEnemigoTeletransportador: 7
-  velocidadEnemigoTeletransportador: 1.2
+  vidaEnemigoTeletransportador: 12
+  velocidadEnemigoTeletransportador: 1.1
   prefabEnemigoTeletransportador: {fileID: 3622405690720853044, guid: baced90d0286e8a4ab85859ea490306a, type: 3}
-  intervaloTeletransporteEnemigoTeletransportador: 3
-  vidaEnemigoMuerte: 8
-  velocidadEnemigoMuerte: 1.5
+  intervaloTeletransporteEnemigoTeletransportador: 4
+  vidaEnemigoCurandero: 14
+  velocidadEnemigoCurandero: 1.2
+  prefabEnemigoCurandero: {fileID: 7642064146932264504, guid: 104e2434e93dc864b8dadea09141d65b, type: 3}
+  intervaloCuracionCurandero: 3
+  vidaEnemigoMuerte: 18
+  velocidadEnemigoMuerte: 1.3
   prefabEnemigoMuerte: {fileID: 2942158848489028929, guid: 161de24893896464284445b99a865007, type: 3}
-  vidaEnemigoDiablo: 2
-  velocidadEnemigoDiablo: 2.4
+  vidaEnemigoDiablo: 5
+  velocidadEnemigoDiablo: 2.2
   prefabEnemigoDiablo: {fileID: 7578460917089696210, guid: 366cb3d9384f5cd4991e8e63edfc3872, type: 3}
+  vidaEnemigoBoss: 40
+  velocidadEnemigoBoss: 0.7
+  prefabEnemigoBoss: {fileID: 2942606303974724753, guid: 364d09a591ba81042883b9537fc62ec0, type: 3}
+  prefabExplosionBoss: {fileID: 8830983501484454425, guid: fc761fd7697c8b51b81c0fdb513be951, type: 3}
+  radioExplosionBoss: 2
+  danioExplosionBoss: 10
   duracionRonda: 20
   enemigosBasePorHorda: 3
   incrementoEnemigosPorRonda: 1
-  maximoEnemigosPorHorda: 10
-  incrementoTiempoRonda: 5
-  reduccionIntervaloExplosion: 0.1
-  intervaloMinimoExplosion: 0.2
+  maximoEnemigosPorHorda: 16
+  incrementoTiempoRonda: 3
+  reduccionIntervaloExplosion: 0.08
+  intervaloMinimoExplosion: 0.4
   incrementoRadioExplosion: 1
   incrementoDanioExplosion: 1
   suerteBase: 0
-  incrementoSuerte: 0.05
-  suerteMaxima: 0.5
-  impuestoBase: 100
-  factorAumentoImpuesto: 1.5
+  incrementoSuerte: 0.04
+  suerteMaxima: 0.3
+  impuestoBase: 150
+  factorAumentoImpuesto: 1.22
   rondasEntreImpuestos: 5
   rondaFinal: 50
 --- !u!4 &2061994147

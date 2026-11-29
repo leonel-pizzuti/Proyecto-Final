@@ -11,8 +11,8 @@ public class MejoraSuerte : Mejora
         get { return Math.Min(maximo, valorBase + Nivel * incremento); }
     }
 
-    public MejoraSuerte(float valorBase, float incremento, float maximo, int precioBase, double factorPrecio)
-        : base("Suerte", precioBase, factorPrecio)
+    public MejoraSuerte(float valorBase, float incremento, float maximo, int precioBase, double factorPrecio, int nivelMaximo)
+        : base("Suerte", precioBase, factorPrecio, nivelMaximo)
     {
         this.valorBase = valorBase;
         this.incremento = incremento;

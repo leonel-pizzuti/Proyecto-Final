@@ -36,7 +36,8 @@ public class PresentadorTienda
                 mejora.ObtenerValorActual(),
                 mejora.Nivel,
                 mejora.PrecioActual,
-                jugador.Dinero >= mejora.PrecioActual
+                !mejora.EstaAlMaximo && jugador.Dinero >= mejora.PrecioActual,
+                mejora.EstaAlMaximo
             ));
         }
 

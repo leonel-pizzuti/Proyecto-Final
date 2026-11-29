@@ -12,7 +12,7 @@ public class FabricaEnemigoTeletransportadorUnity : IFabricaEnemigoUnity
 
     public int RondaDesde
     {
-        get { return 25; }
+        get { return 26; }
     }
 
     public IFabricaMonedaUnity FabricaMonedaBotin

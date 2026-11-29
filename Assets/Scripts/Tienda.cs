@@ -16,6 +16,11 @@ public class Tienda
 
     public bool IntentarComprar(Mejora mejora, Jugador jugador)
     {
+        if (mejora.EstaAlMaximo)
+        {
+            return false;
+        }
+
         if (!jugador.IntentarGastar(mejora.PrecioActual))
         {
             return false;

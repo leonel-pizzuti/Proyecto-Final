@@ -41,8 +41,10 @@ public class VistaTienda
         {
             MejoraVista mejora = mejoras[i];
             int indice = i;
-            string texto = $"{mejora.Nombre} | Nivel {mejora.Nivel} | Actual: {mejora.ValorActual} | Precio: {mejora.Precio}";
-            creador.AgregarFilaBoton(texto, "Comprar", () => AlComprar?.Invoke(indice), mejora.PuedeComprar);
+            string precio = mejora.EstaAlMaximo ? "MAX" : mejora.Precio.ToString();
+            string etiquetaBoton = mejora.EstaAlMaximo ? "Máximo" : "Comprar";
+            string texto = $"{mejora.Nombre} | Nivel {mejora.Nivel} | Actual: {mejora.ValorActual} | Precio: {precio}";
+            creador.AgregarFilaBoton(texto, etiquetaBoton, () => AlComprar?.Invoke(indice), mejora.PuedeComprar);
         }
 
         creador.AgregarBoton("Comenzar siguiente ronda", () => AlContinuar?.Invoke(), 40f);

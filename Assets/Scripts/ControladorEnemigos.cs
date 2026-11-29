@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 public class ControladorEnemigos
@@ -30,6 +31,34 @@ public class ControladorEnemigos
         {
             enemigo.ActualizarPosicion(deltaTiempo);
         }
+    }
+
+    public List<Enemigo> ObtenerEnemigosAlrededor(Posicion posicion, int radio)
+    {
+        List<Enemigo> resultado = new List<Enemigo>();
+
+        foreach (Enemigo enemigo in enemigos)
+        {
+            if (enemigo.EstaMuerto)
+            {
+                continue;
+            }
+
+            int distanciaX = Math.Abs(enemigo.celda.posicion.X - posicion.X);
+            int distanciaY = Math.Abs(enemigo.celda.posicion.Y - posicion.Y);
+
+            if (distanciaX == 0 && distanciaY == 0)
+            {
+                continue;
+            }
+
+            if (distanciaX <= radio && distanciaY <= radio)
+            {
+                resultado.Add(enemigo);
+            }
+        }
+
+        return resultado;
     }
 
     public void Limpiar()

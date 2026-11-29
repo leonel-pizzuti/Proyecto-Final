@@ -3,7 +3,7 @@ public class EnemigoMuerte : Enemigo
     public EnemigoMuerte(Celda celda, int vida, float velocidad, IEstrategiaMovimiento estrategia)
     {
         this.celda = celda;
-        this.vida = vida;
+        InicializarVida(vida);
         this.velocidad = velocidad;
         this.estrategia = estrategia;
     }

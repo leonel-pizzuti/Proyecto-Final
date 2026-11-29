@@ -2,7 +2,7 @@ public class MonedaBronce : Moneda
 {
     public override int Valor
     {
-        get { return 5; }
+        get { return 3; }
     }
 
     public MonedaBronce(Celda celda)
