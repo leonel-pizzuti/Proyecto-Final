@@ -12,6 +12,7 @@ public class ControladorJuegoUnity : MonoBehaviour
     [SerializeField] private int radioExplosion = 2;
     [SerializeField] private int danioExplosion = 1;
     [SerializeField] private GameObject prefabBloqueExplosion = null;
+    [SerializeField] private GameObject prefabJugador = null;
     [SerializeField] private int vidaEnemigoBasico = 3;
     [SerializeField] private float velocidadEnemigoBasico = 1f;
     [SerializeField] private GameObject prefabEnemigoBasico = null;
@@ -57,7 +58,9 @@ public class ControladorJuegoUnity : MonoBehaviour
     private ControladorAparicion controladorAparicion;
     private ControladorRondas controladorRondas;
     private CatalogoEnemigos catalogoEnemigos;
-    private IFabricaMonedaUnity fabricaMoneda;
+    private IFabricaMonedaUnity fabricaMonedaBronce;
+    private IFabricaMonedaUnity fabricaMonedaPlata;
+    private IFabricaMonedaUnity fabricaMonedaOro;
     private ControladorEnemigos controladorEnemigos;
     private Jugador jugador;
     private PresentadorJugador presentadorJugador;
@@ -92,40 +95,52 @@ public class ControladorJuegoUnity : MonoBehaviour
         controladorBotin = new ControladorBotin(grilla);
         controladorAparicion = new ControladorAparicion(grilla);
         controladorEnemigos = new ControladorEnemigos();
-        fabricaMoneda = new FabricaMonedaBronceUnity();
+        fabricaMonedaBronce = new FabricaMonedaBronceUnity();
+        fabricaMonedaPlata = new FabricaMonedaPlataUnity();
+        fabricaMonedaOro = new FabricaMonedaOroUnity();
         catalogoEnemigos = new CatalogoEnemigos(new List<IFabricaEnemigoUnity>
         {
-            new FabricaEnemigoBasicoUnity(vidaEnemigoBasico, velocidadEnemigoBasico, prefabEnemigoBasico),
+            new FabricaEnemigoBasicoUnity(
+                vidaEnemigoBasico,
+                velocidadEnemigoBasico,
+                prefabEnemigoBasico,
+                fabricaMonedaBronce
+            ),
             new FabricaEnemigoEvasivoUnity(
                 vidaEnemigoEvasivo,
                 velocidadEnemigoEvasivo,
                 prefabEnemigoEvasivo,
-                () => presentadorJugador.ObtenerPosicion()
+                () => presentadorJugador.ObtenerPosicion(),
+                fabricaMonedaBronce
             ),
             new FabricaEnemigoAvaroUnity(
                 vidaEnemigoAvaro,
                 velocidadEnemigoAvaro,
                 prefabEnemigoAvaro,
-                controladorMonedas
+                controladorMonedas,
+                fabricaMonedaBronce
             ),
             new FabricaEnemigoTanqueUnity(
                 vidaEnemigoTanque,
                 velocidadEnemigoTanque,
-                prefabEnemigoTanque
+                prefabEnemigoTanque,
+                fabricaMonedaPlata
             ),
             new FabricaEnemigoFantasmaUnity(
                 vidaEnemigoFantasma,
                 velocidadEnemigoFantasma,
                 prefabEnemigoFantasma,
                 duracionVisibleEnemigoFantasma,
-                duracionInvisibleEnemigoFantasma
+                duracionInvisibleEnemigoFantasma,
+                fabricaMonedaPlata
             ),
             new FabricaEnemigoTeletransportadorUnity(
                 vidaEnemigoTeletransportador,
                 velocidadEnemigoTeletransportador,
                 prefabEnemigoTeletransportador,
                 intervaloTeletransporteEnemigoTeletransportador,
-                controladorAparicion
+                controladorAparicion,
+                fabricaMonedaOro
             )
         });
         progresionImpuestos = new ProgresionImpuestos(
@@ -307,9 +322,28 @@ public class ControladorJuegoUnity : MonoBehaviour
         Celda celdaInicial = grilla.ObtenerCelda(0, 0);
         jugador = new Jugador(celdaInicial);
         presentadorJugador = new PresentadorJugador(jugador, controladorEntidades);
+    }
 
-        vistaJugador = new VistaJugador(presentadorJugador, transform);
-        celdaInicial.AgregarEntidad(jugador);
+    private void PrepararJugador()
+    {
+        if (!jugador.celda.Contiene(jugador))
+        {
+            jugador.celda.AgregarEntidad(jugador);
+        }
+
+        if (vistaJugador == null)
+        {
+            if (prefabJugador == null)
+            {
+                Debug.LogWarning("No se asignó el prefab del jugador.");
+                return;
+            }
+
+            GameObject instancia = Instantiate(prefabJugador);
+            instancia.name = "Jugador";
+            vistaJugador = new VistaJugador(presentadorJugador, instancia.transform);
+        }
+
         vistaJugador.ActualizarVista();
     }
 
@@ -453,6 +487,7 @@ public class ControladorJuegoUnity : MonoBehaviour
 
     private void IniciarPartida(int rondaActual)
     {
+        PrepararJugador();
         presentadorMenu.Ocultar();
         textoDinero.gameObject.SetActive(true);
         partidaIniciada = true;
@@ -534,11 +569,15 @@ public class ControladorJuegoUnity : MonoBehaviour
             return;
         }
 
+        IFabricaMonedaUnity fabricaMonedaBotin = fabrica.FabricaMonedaBotin;
+        Action<Posicion, int> alMorir = (posicion, radioBotin) =>
+            GenerarMonedasAlrededor(posicion, radioBotin, fabricaMonedaBotin);
+
         ResultadoCreacionEnemigo resultado = fabrica.Crear(
             celda,
             controladorEntidades,
             controladorEnemigos,
-            GenerarMonedasAlrededor
+            alMorir
         );
 
         celda.AgregarEntidad(resultado.Enemigo);
@@ -596,7 +635,9 @@ public class ControladorJuegoUnity : MonoBehaviour
         presentadorExplosion.Explotar();
     }
 
-    private void GenerarMonedasAlrededor(Posicion posicion, int radioBotin)
+    private void GenerarMonedasAlrededor(Posicion posicion,
+                                         int radioBotin,
+                                         IFabricaMonedaUnity fabricaMoneda)
     {
         foreach (Celda celda in controladorBotin.ObtenerCeldasVaciasEnRadio(posicion, radioBotin))
         {

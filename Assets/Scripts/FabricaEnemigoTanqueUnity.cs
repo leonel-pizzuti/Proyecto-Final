@@ -6,17 +6,27 @@ public class FabricaEnemigoTanqueUnity : IFabricaEnemigoUnity
     private readonly int vida;
     private readonly float velocidad;
     private readonly GameObject prefabEnemigoTanque;
+    private readonly IFabricaMonedaUnity fabricaMonedaBotin;
 
     public int RondaDesde
     {
         get { return 16; }
     }
 
-    public FabricaEnemigoTanqueUnity(int vida, float velocidad, GameObject prefabEnemigoTanque)
+    public IFabricaMonedaUnity FabricaMonedaBotin
+    {
+        get { return fabricaMonedaBotin; }
+    }
+
+    public FabricaEnemigoTanqueUnity(int vida,
+                                     float velocidad,
+                                     GameObject prefabEnemigoTanque,
+                                     IFabricaMonedaUnity fabricaMonedaBotin)
     {
         this.vida = vida;
         this.velocidad = velocidad;
         this.prefabEnemigoTanque = prefabEnemigoTanque;
+        this.fabricaMonedaBotin = fabricaMonedaBotin;
     }
 
     public ResultadoCreacionEnemigo Crear(Celda celda,

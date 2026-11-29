@@ -8,23 +8,31 @@ public class FabricaEnemigoTeletransportadorUnity : IFabricaEnemigoUnity
     private readonly GameObject prefabEnemigoTeletransportador;
     private readonly float intervaloTeletransporte;
     private readonly ControladorAparicion controladorAparicion;
+    private readonly IFabricaMonedaUnity fabricaMonedaBotin;
 
     public int RondaDesde
     {
         get { return 25; }
     }
 
+    public IFabricaMonedaUnity FabricaMonedaBotin
+    {
+        get { return fabricaMonedaBotin; }
+    }
+
     public FabricaEnemigoTeletransportadorUnity(int vida,
                                                 float velocidad,
                                                 GameObject prefabEnemigoTeletransportador,
                                                 float intervaloTeletransporte,
-                                                ControladorAparicion controladorAparicion)
+                                                ControladorAparicion controladorAparicion,
+                                                IFabricaMonedaUnity fabricaMonedaBotin)
     {
         this.vida = vida;
         this.velocidad = velocidad;
         this.prefabEnemigoTeletransportador = prefabEnemigoTeletransportador;
         this.intervaloTeletransporte = intervaloTeletransporte;
         this.controladorAparicion = controladorAparicion;
+        this.fabricaMonedaBotin = fabricaMonedaBotin;
     }
 
     public ResultadoCreacionEnemigo Crear(Celda celda,
