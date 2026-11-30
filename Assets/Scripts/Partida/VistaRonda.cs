@@ -37,7 +37,7 @@ namespace IncrementalExplosions.Partida
             rectBarra.anchoredPosition = new Vector2(0f, -18f);
 
             Image fondo = barra.AddComponent<Image>();
-            fondo.color = Color.black;
+            fondo.color = new Color(0.32f, 0.19f, 0.09f, 0.95f);
             fondo.raycastTarget = false;
 
             HorizontalLayoutGroup layout = barra.AddComponent<HorizontalLayoutGroup>();
@@ -87,11 +87,16 @@ namespace IncrementalExplosions.Partida
                 string.Empty,
                 18,
                 FontStyle.Bold,
-                TextAnchor.MiddleCenter
+                TextAnchor.MiddleCenter,
+                new Color(0.97f, 0.93f, 0.78f, 1f)
             );
 
             texto.horizontalOverflow = HorizontalWrapMode.Overflow;
             texto.verticalOverflow = VerticalWrapMode.Overflow;
+
+            Shadow sombra = texto.gameObject.AddComponent<Shadow>();
+            sombra.effectColor = new Color(0f, 0f, 0f, 0.5f);
+            sombra.effectDistance = new Vector2(1f, -1f);
 
             LayoutElement elemento = texto.gameObject.AddComponent<LayoutElement>();
             elemento.minWidth = ancho;

@@ -26,7 +26,7 @@ namespace IncrementalExplosions.Economia
                 clave += $"|{mejora.Nombre}|{mejora.Nivel}|{mejora.ValorActual}|{mejora.Precio}|{mejora.PuedeComprar}";
             }
 
-            CreadorUI creador = Iniciar(clave, "Tienda", 700f, 500f);
+            CreadorUI creador = Iniciar(clave, "Tienda", 820f, 560f);
 
             if (creador == null)
             {

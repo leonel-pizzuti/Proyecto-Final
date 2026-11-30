@@ -19,7 +19,7 @@ namespace IncrementalExplosions.Trivia
         public void MostrarInvitacion(int numeroRonda, int gananciasRonda, int dineroActual)
         {
             string clave = $"Invitacion|{numeroRonda}|{gananciasRonda}|{dineroActual}";
-            CreadorUI creador = Iniciar(clave, "Trivia", 520f, 380f);
+            CreadorUI creador = Iniciar(clave, "Trivia", 640f, 460f);
 
             if (creador == null)
             {
@@ -43,7 +43,7 @@ namespace IncrementalExplosions.Trivia
             string clave = pregunta == null
                 ? $"PreguntaVacia|{numeroRonda}|{gananciasRonda}"
                 : $"Pregunta|{numeroRonda}|{gananciasRonda}|{pregunta.Ronda}|{pregunta.Texto}";
-            CreadorUI creador = Iniciar(clave, "Trivia", 620f, 520f);
+            CreadorUI creador = Iniciar(clave, "Trivia", 760f, 580f);
 
             if (creador == null)
             {
@@ -78,7 +78,7 @@ namespace IncrementalExplosions.Trivia
                                      int dineroActual)
         {
             string clave = $"Resultado|{numeroRonda}|{gananciasRonda}|{resultado}|{dineroActual}|{(pregunta == null ? 0 : pregunta.IndiceCorrecto)}";
-            CreadorUI creador = Iniciar(clave, "Resultado de la trivia", 560f, 400f);
+            CreadorUI creador = Iniciar(clave, "Resultado de la trivia", 680f, 460f);
 
             if (creador == null)
             {

@@ -19,7 +19,7 @@ namespace IncrementalExplosions.UI
         public void Mostrar(bool hayPartidaGuardada, string mensaje)
         {
             string clave = $"Menu|{hayPartidaGuardada}|{mensaje}";
-            CreadorUI creador = Iniciar(clave, "Incremental Explosions", 620f, 420f);
+            CreadorUI creador = Iniciar(clave, "Incremental Explosions", 700f, 440f);
 
             if (creador == null)
             {
@@ -56,7 +56,7 @@ namespace IncrementalExplosions.UI
         public void MostrarCargando(string mensaje)
         {
             string clave = $"Cargando|{mensaje}";
-            CreadorUI creador = Iniciar(clave, "Incremental Explosions", 620f, 420f);
+            CreadorUI creador = Iniciar(clave, "Incremental Explosions", 640f, 340f);
 
             if (creador == null)
             {

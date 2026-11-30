@@ -16,7 +16,7 @@ namespace IncrementalExplosions.Partida
         {
             string clave = $"Fin|{victoria}|{ronda}|{dinero}";
             string titulo = victoria ? "¡Victoria!" : "Game Over";
-            CreadorUI creador = Iniciar(clave, titulo, 600f, 320f);
+            CreadorUI creador = Iniciar(clave, titulo, 680f, 360f);
 
             if (creador == null)
             {

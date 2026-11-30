@@ -15,7 +15,7 @@ namespace IncrementalExplosions.Economia
         public void Mostrar(int monto, bool pagado, int dineroRestante)
         {
             string clave = $"Impuesto|{monto}|{pagado}|{dineroRestante}";
-            CreadorUI creador = Iniciar(clave, "Impuesto", 600f, 300f);
+            CreadorUI creador = Iniciar(clave, "Impuesto", 680f, 340f);
 
             if (creador == null)
             {

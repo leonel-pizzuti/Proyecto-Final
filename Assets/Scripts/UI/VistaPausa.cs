@@ -14,7 +14,7 @@ namespace IncrementalExplosions.UI
         public void Mostrar()
         {
             const string clave = "Pausa";
-            CreadorUI creador = Iniciar(clave, "Pausa", 420f, 300f);
+            CreadorUI creador = Iniciar(clave, "Pausa", 520f, 340f);
 
             if (creador == null)
             {

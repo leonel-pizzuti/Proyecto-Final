@@ -6,7 +6,7 @@ using UnityEngine.Networking;
 
 namespace IncrementalExplosions.Trivia
 {
-    public class ProveedorPreguntasOpenAI : IProveedorPreguntasTrivia
+    public class ProveedorPreguntas : IProveedorPreguntasTrivia
     {
         private readonly ConfiguracionApiTrivia configuracion;
 
@@ -15,14 +15,14 @@ namespace IncrementalExplosions.Trivia
             get { return configuracion != null && configuracion.TieneUrl; }
         }
 
-        public ProveedorPreguntasOpenAI(ConfiguracionApiTrivia configuracion)
+        public ProveedorPreguntas(ConfiguracionApiTrivia configuracion)
         {
             this.configuracion = configuracion ?? new ConfiguracionApiTrivia();
         }
 
-        public static ProveedorPreguntasOpenAI CrearDesdeRecursos()
+        public static ProveedorPreguntas CrearDesdeRecursos()
         {
-            return new ProveedorPreguntasOpenAI(ConfiguracionApiTrivia.Cargar());
+            return new ProveedorPreguntas(ConfiguracionApiTrivia.Cargar());
         }
 
         public IEnumerator Obtener(int cantidadPreguntas,

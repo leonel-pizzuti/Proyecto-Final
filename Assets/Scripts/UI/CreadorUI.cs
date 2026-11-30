@@ -6,12 +6,28 @@ namespace IncrementalExplosions.UI
 {
     public class CreadorUI
     {
+        private static readonly Color ColorTexto = new Color(0.16f, 0.1f, 0.06f, 1f);
+
         private readonly Transform contenido;
-        private float desplazamiento;
 
         public CreadorUI(Transform contenido)
         {
             this.contenido = contenido;
+
+            VerticalLayoutGroup layout = contenido.GetComponent<VerticalLayoutGroup>();
+
+            if (layout == null)
+            {
+                layout = contenido.gameObject.AddComponent<VerticalLayoutGroup>();
+            }
+
+            layout.padding = new RectOffset(6, 6, 4, 4);
+            layout.spacing = 6f;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
         }
 
         public Text AgregarTexto(string texto,
@@ -20,8 +36,13 @@ namespace IncrementalExplosions.UI
                                  FontStyle estilo = FontStyle.Normal,
                                  TextAnchor alineacion = TextAnchor.UpperLeft)
         {
-            Text textoUI = FabricaUI.CrearTexto(contenido, texto, tamano, estilo, alineacion);
-            Colocar(textoUI.rectTransform, altura);
+            Text textoUI = FabricaUI.CrearTexto(contenido, texto, tamano, estilo, alineacion, ColorTexto);
+            textoUI.horizontalOverflow = HorizontalWrapMode.Wrap;
+            textoUI.verticalOverflow = VerticalWrapMode.Overflow;
+
+            AgregarSombra(textoUI.gameObject);
+            AgregarAltura(textoUI.gameObject, altura);
+
             return textoUI;
         }
 
@@ -31,7 +52,8 @@ namespace IncrementalExplosions.UI
                                    bool interactuable = true)
         {
             Button boton = FabricaUI.CrearBoton(contenido, texto, accion, altura, interactuable);
-            Colocar(boton.GetComponent<RectTransform>(), altura);
+            AgregarAltura(boton.gameObject, altura);
+
             return boton;
         }
 
@@ -47,37 +69,57 @@ namespace IncrementalExplosions.UI
                 texto,
                 17,
                 FontStyle.Normal,
-                TextAnchor.MiddleLeft
+                TextAnchor.MiddleLeft,
+                ColorTexto
             );
-            etiqueta.rectTransform.anchorMin = new Vector2(0f, 0f);
-            etiqueta.rectTransform.anchorMax = new Vector2(0.72f, 1f);
-            etiqueta.rectTransform.offsetMin = Vector2.zero;
-            etiqueta.rectTransform.offsetMax = new Vector2(-8f, 0f);
 
-            Button boton = FabricaUI.CrearBoton(fila.transform, textoBoton, accion, 36f, interactuable);
+            RectTransform rectEtiqueta = etiqueta.rectTransform;
+            rectEtiqueta.anchorMin = new Vector2(0f, 0f);
+            rectEtiqueta.anchorMax = new Vector2(0.72f, 1f);
+            rectEtiqueta.offsetMin = new Vector2(2f, 0f);
+            rectEtiqueta.offsetMax = new Vector2(-8f, 0f);
+            etiqueta.horizontalOverflow = HorizontalWrapMode.Wrap;
+            etiqueta.verticalOverflow = VerticalWrapMode.Truncate;
+
+            AgregarSombra(etiqueta.gameObject);
+
+            Button boton = FabricaUI.CrearBoton(fila.transform, textoBoton, accion, 38f, interactuable);
             RectTransform rectBoton = boton.GetComponent<RectTransform>();
-            rectBoton.anchorMin = new Vector2(0.74f, 0f);
-            rectBoton.anchorMax = Vector2.one;
+            rectBoton.anchorMin = new Vector2(0.74f, 0.1f);
+            rectBoton.anchorMax = new Vector2(1f, 0.9f);
             rectBoton.offsetMin = Vector2.zero;
             rectBoton.offsetMax = Vector2.zero;
 
-            Colocar(fila.GetComponent<RectTransform>(), 44f);
+            AgregarAltura(fila, 52f);
+
             return boton;
         }
 
         public void AgregarEspacio(float altura)
         {
-            desplazamiento += altura;
+            GameObject espacio = FabricaUI.CrearContenedor("Espacio", contenido);
+            AgregarAltura(espacio, altura);
         }
 
-        private void Colocar(RectTransform rect, float altura)
+        private static void AgregarAltura(GameObject objeto, float altura)
         {
-            rect.anchorMin = new Vector2(0f, 1f);
-            rect.anchorMax = new Vector2(1f, 1f);
-            rect.pivot = new Vector2(0.5f, 1f);
-            rect.offsetMin = new Vector2(0f, -desplazamiento - altura);
-            rect.offsetMax = new Vector2(0f, -desplazamiento);
-            desplazamiento += altura;
+            LayoutElement elemento = objeto.GetComponent<LayoutElement>();
+
+            if (elemento == null)
+            {
+                elemento = objeto.AddComponent<LayoutElement>();
+            }
+
+            elemento.minHeight = altura;
+            elemento.preferredHeight = altura;
+            elemento.flexibleHeight = 0f;
+        }
+
+        private static void AgregarSombra(GameObject objeto)
+        {
+            Shadow sombra = objeto.AddComponent<Shadow>();
+            sombra.effectColor = new Color(0f, 0f, 0f, 0.25f);
+            sombra.effectDistance = new Vector2(1f, -1f);
         }
     }
 }

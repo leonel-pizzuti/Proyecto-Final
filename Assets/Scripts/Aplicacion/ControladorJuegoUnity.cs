@@ -428,7 +428,7 @@ namespace IncrementalExplosions.Aplicacion
 
             servicioTriviaJuego = new ServicioTriviaJuego(
                 cargadorPreguntasTrivia,
-                ProveedorPreguntasOpenAI.CrearDesdeRecursos(),
+                ProveedorPreguntas.CrearDesdeRecursos(),
                 presentadorTrivia,
                 CantidadPreguntasTrivia
             );

@@ -6,7 +6,7 @@ namespace IncrementalExplosions.Explosiones
 {
     public class VistaExplosion : VistaEntidad
     {
-        private const int OrdenVisualExplosion = 4;
+        private const int OrdenVisualExplosion = 2;
 
         private readonly Transform transformExplosion;
         private readonly float duracion;
