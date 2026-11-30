@@ -1,7 +1,7 @@
 {
-  "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "url": "https://gemini-proxy.leonelpizzuti.workers.dev/api/trivia",
   "modelo": "gemini-3.1-flash-lite",
   "apiKey": "",
-  "timeoutSegundos": 20,
+  "timeoutSegundos": 60,
   "cantidadPreguntas": 50
 }

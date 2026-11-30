@@ -1,0 +1,7 @@
+name = "trivia-gemini-proxy"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GEMINI_MODEL = "gemini-3.1-flash-lite"
+ALLOWED_ORIGINS = "https://TU-USUARIO.github.io,http://localhost:8000"

@@ -116,3 +116,8 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Cloudflare Worker local secrets and tooling
+/proxy/.dev.vars
+/proxy/.wrangler/
+/proxy/node_modules/
