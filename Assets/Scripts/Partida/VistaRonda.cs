@@ -56,28 +56,18 @@ namespace IncrementalExplosions.Partida
 
         private void AjustarAnchoAlMapa(RectTransform rectBarra)
         {
-            float xMin = 0.27f;
-            float xMax = 0.78f;
-
             Camera camara = Camera.main;
-            GameObject mapa = GameObject.Find("Mapa");
-            Renderer rendererMapa = mapa != null ? mapa.GetComponent<Renderer>() : null;
+            Renderer rendererMapa = GameObject.Find("Mapa").GetComponent<Renderer>();
 
-            if (camara != null && rendererMapa != null)
-            {
-                Bounds limites = rendererMapa.bounds;
-                Vector3 izquierda = new Vector3(limites.min.x, limites.center.y, limites.center.z);
-                Vector3 derecha = new Vector3(limites.max.x, limites.center.y, limites.center.z);
+            Bounds limites = rendererMapa.bounds;
+            Vector3 izquierda = new Vector3(limites.min.x, limites.center.y, limites.center.z);
+            Vector3 derecha = new Vector3(limites.max.x, limites.center.y, limites.center.z);
 
-                float xIzquierda = camara.WorldToViewportPoint(izquierda).x;
-                float xDerecha = camara.WorldToViewportPoint(derecha).x;
+            float xIzquierda = camara.WorldToViewportPoint(izquierda).x;
+            float xDerecha = camara.WorldToViewportPoint(derecha).x;
 
-                xMin = Mathf.Min(xIzquierda, xDerecha);
-                xMax = Mathf.Max(xIzquierda, xDerecha);
-            }
-
-            rectBarra.anchorMin = new Vector2(xMin, 1f);
-            rectBarra.anchorMax = new Vector2(xMax, 1f);
+            rectBarra.anchorMin = new Vector2(Mathf.Min(xIzquierda, xDerecha), 1f);
+            rectBarra.anchorMax = new Vector2(Mathf.Max(xIzquierda, xDerecha), 1f);
         }
 
         private Text CrearEtiqueta(Transform padre, float ancho)

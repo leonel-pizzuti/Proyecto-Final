@@ -19,10 +19,6 @@ namespace IncrementalExplosions.Jugadores
             this.celda = celda;
         }
 
-        public override void Colisionar(Entidad entidad)
-        {
-        }
-
         public override void RecibirMoneda(Moneda moneda)
         {
             Dinero += moneda.Valor;

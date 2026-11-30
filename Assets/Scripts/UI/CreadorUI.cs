@@ -14,13 +14,7 @@ namespace IncrementalExplosions.UI
         {
             this.contenido = contenido;
 
-            VerticalLayoutGroup layout = contenido.GetComponent<VerticalLayoutGroup>();
-
-            if (layout == null)
-            {
-                layout = contenido.gameObject.AddComponent<VerticalLayoutGroup>();
-            }
-
+            VerticalLayoutGroup layout = contenido.gameObject.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(6, 6, 4, 4);
             layout.spacing = 6f;
             layout.childAlignment = TextAnchor.MiddleCenter;
@@ -103,13 +97,7 @@ namespace IncrementalExplosions.UI
 
         private static void AgregarAltura(GameObject objeto, float altura)
         {
-            LayoutElement elemento = objeto.GetComponent<LayoutElement>();
-
-            if (elemento == null)
-            {
-                elemento = objeto.AddComponent<LayoutElement>();
-            }
-
+            LayoutElement elemento = objeto.AddComponent<LayoutElement>();
             elemento.minHeight = altura;
             elemento.preferredHeight = altura;
             elemento.flexibleHeight = 0f;

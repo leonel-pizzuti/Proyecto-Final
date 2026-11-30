@@ -14,11 +14,6 @@ namespace IncrementalExplosions.UI
         {
             RectTransform contenedorActual = ObtenerContenedor();
 
-            if (contenedorActual == null)
-            {
-                return;
-            }
-
             Text textoUI = FabricaUI.CrearTexto(
                 contenedorActual,
                 texto,
@@ -56,11 +51,6 @@ namespace IncrementalExplosions.UI
             }
 
             Canvas lienzo = FabricaUI.ObtenerLienzo();
-
-            if (lienzo == null)
-            {
-                return null;
-            }
 
             GameObject objeto = new GameObject("TextosFlotantes", typeof(RectTransform));
             contenedor = objeto.GetComponent<RectTransform>();

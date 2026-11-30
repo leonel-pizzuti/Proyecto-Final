@@ -11,9 +11,5 @@ namespace IncrementalExplosions.Enemigos
             this.velocidad = velocidad;
             this.estrategia = estrategia;
         }
-
-        public override void Colisionar(Entidad entidad)
-        {
-        }
     }
 }

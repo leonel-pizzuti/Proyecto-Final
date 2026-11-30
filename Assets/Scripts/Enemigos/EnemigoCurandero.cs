@@ -37,9 +37,5 @@ namespace IncrementalExplosions.Enemigos
                 presentadorEnemigo.Curar();
             }
         }
-
-        public override void Colisionar(Entidad entidad)
-        {
-        }
     }
 }

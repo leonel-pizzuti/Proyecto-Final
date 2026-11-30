@@ -6,7 +6,9 @@ namespace IncrementalExplosions.Nucleo
     {
         public Celda celda { get ; set; }
 
-        public abstract void Colisionar(Entidad entidad);
+        public virtual void Colisionar(Entidad entidad)
+        {
+        }
 
         public virtual void RecibirDanio(int cantidad)
         {

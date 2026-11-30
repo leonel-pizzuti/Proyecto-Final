@@ -65,7 +65,6 @@ namespace IncrementalExplosions.Nucleo
             foreach (Entidad otra in celda.ObtenerEntidades())
             {
                 if(otra != entidad){
-                    entidad.Colisionar(otra);
                     otra.Colisionar(entidad);
                 }
             }

@@ -21,7 +21,7 @@ namespace IncrementalExplosions.Partida
 
         public bool PermiteEntradaJugador
         {
-            get { return faseActual != null && faseActual.PermiteEntradaJugador; }
+            get { return faseActual.PermiteEntradaJugador; }
         }
 
         public bool EstaEnTienda
@@ -31,12 +31,12 @@ namespace IncrementalExplosions.Partida
 
         public bool EstaEnTrivia
         {
-            get { return faseTriviaActual != null && faseActual == faseTriviaActual; }
+            get { return faseActual == faseTriviaActual; }
         }
 
         public bool EstaEnImpuesto
         {
-            get { return faseImpuestoActual != null && faseActual == faseImpuestoActual; }
+            get { return faseActual == faseImpuestoActual; }
         }
 
         public bool EstaFinalizada
@@ -79,12 +79,12 @@ namespace IncrementalExplosions.Partida
 
         public void Actualizar(float deltaTiempo)
         {
-            faseActual?.Actualizar(deltaTiempo);
+            faseActual.Actualizar(deltaTiempo);
         }
 
         public void ActualizarVista()
         {
-            faseActual?.ActualizarVista();
+            faseActual.ActualizarVista();
         }
 
         public void ContinuarDesdeTienda()
@@ -160,7 +160,7 @@ namespace IncrementalExplosions.Partida
 
         private void CambiarFase(IFasePartida nuevaFase)
         {
-            faseActual?.Finalizar();
+            faseActual.Finalizar();
             faseActual = nuevaFase;
             faseActual.Iniciar();
         }

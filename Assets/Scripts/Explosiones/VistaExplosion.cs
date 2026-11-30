@@ -43,11 +43,7 @@ namespace IncrementalExplosions.Explosiones
             bloque.transform.localPosition = posicionLocal;
 
             SpriteRenderer renderizador = bloque.GetComponent<SpriteRenderer>();
-
-            if (renderizador != null)
-            {
-                renderizador.sortingOrder = OrdenVisualExplosion;
-            }
+            renderizador.sortingOrder = OrdenVisualExplosion;
         }
     }
 }

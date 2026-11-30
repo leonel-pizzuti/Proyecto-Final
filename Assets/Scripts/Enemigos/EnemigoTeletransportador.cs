@@ -39,9 +39,5 @@ namespace IncrementalExplosions.Enemigos
                 presentadorEnemigo.Teletransportar();
             }
         }
-
-        public override void Colisionar(Entidad entidad)
-        {
-        }
     }
 }

@@ -45,16 +45,6 @@ namespace IncrementalExplosions.UI
 
         private void Actualizar(float progreso)
         {
-            if (camara == null)
-            {
-                camara = Camera.main;
-            }
-
-            if (camara == null || texto == null || contenedor == null)
-            {
-                return;
-            }
-
             Vector3 puntoPantalla = camara.WorldToScreenPoint(posicionMundo);
 
             if (puntoPantalla.z < 0f)

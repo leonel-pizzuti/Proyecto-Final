@@ -19,10 +19,6 @@ namespace IncrementalExplosions.Enemigos
             this.estrategia = estrategia;
         }
 
-        public override void Colisionar(Entidad entidad)
-        {
-        }
-
         public override bool PuedeMoverseA(Celda celda)
         {
             if (base.PuedeMoverseA(celda))

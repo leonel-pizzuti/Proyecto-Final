@@ -18,11 +18,6 @@ namespace IncrementalExplosions.Jugadores
         {
             VistaJugador vista = obtenerVista();
 
-            if (vista == null)
-            {
-                return;
-            }
-
             if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
             {
                 vista.MoverArriba();

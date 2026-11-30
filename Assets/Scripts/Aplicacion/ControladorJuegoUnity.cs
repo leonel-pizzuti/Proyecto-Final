@@ -236,12 +236,6 @@ namespace IncrementalExplosions.Aplicacion
 
             if (vistaJugador == null)
             {
-                if (prefabJugador == null)
-                {
-                    Debug.LogWarning("No se asignó el prefab del jugador.");
-                    return;
-                }
-
                 GameObject instancia = Instantiate(prefabJugador);
                 instancia.name = "Jugador";
                 vistaJugador = new VistaJugador(presentadorJugador, instancia.transform);
@@ -408,9 +402,9 @@ namespace IncrementalExplosions.Aplicacion
         gestorGuardado = new GestorGuardadoPartida(
             servicioPartidaGuardada,
                 () => partidaIniciada,
-                () => controladorPartida != null && controladorPartida.EstaFinalizada,
+                () => controladorPartida.EstaFinalizada,
                 () => controladorRondas.NumeroRonda,
-                () => controladorPartida != null && controladorPartida.EstaEnTienda,
+                () => controladorPartida.EstaEnTienda,
                 rondaFinal
             );
         }

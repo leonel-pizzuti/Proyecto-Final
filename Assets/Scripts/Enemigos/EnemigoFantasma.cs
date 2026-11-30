@@ -35,10 +35,6 @@ namespace IncrementalExplosions.Enemigos
             ActualizarVisibilidad(deltaTiempo);
         }
 
-        public override void Colisionar(Entidad entidad)
-        {
-        }
-
         private void ActualizarVisibilidad(float deltaTiempo)
         {
             tiempoEstado += deltaTiempo;

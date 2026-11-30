@@ -63,7 +63,7 @@ namespace IncrementalExplosions.Economia
 
         private CreadorUI Iniciar(string clave, string titulo, float ancho, float alto)
         {
-            if (panelActual != null && clave == claveActual)
+            if (clave == claveActual)
             {
                 return null;
             }
