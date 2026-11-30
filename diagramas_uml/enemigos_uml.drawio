@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="zdwZ6sCa8xetZ6pRYUlc">
-    <mxGraphModel dx="966" dy="354" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1578" dy="737" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -932,7 +932,7 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:EnemigoAvaro-&gt;Enemigo#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.11;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-315">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-58" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.11;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-58" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.11;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;">
             <mxGeometry relative="1" x="0.0003" as="geometry">
               <Array as="points">
                 <mxPoint x="4317" y="589" />
@@ -943,8 +943,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:EnemigoBasico-&gt;Enemigo#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.19;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-316">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-63" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.19;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;">
-            <mxGeometry relative="1" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-63" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.19;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;">
+            <mxGeometry relative="1" x="0.0003" as="geometry">
               <Array as="points">
                 <mxPoint x="4895" y="569" />
                 <mxPoint x="5621" y="569" />
@@ -954,8 +954,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:EnemigoBoss-&gt;Enemigo#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.27;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-317">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-66" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.27;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;">
-            <mxGeometry relative="1" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-66" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.27;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;">
+            <mxGeometry relative="1" x="0.0002" as="geometry">
               <Array as="points">
                 <mxPoint x="5080" y="549" />
                 <mxPoint x="5645" y="549" />
@@ -965,7 +965,7 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:EnemigoCurandero-&gt;Enemigo#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.34;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-318">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-69" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.34;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-69" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.34;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;">
             <mxGeometry relative="1" x="-0.0004" as="geometry">
               <Array as="points">
                 <mxPoint x="5065" y="529" />
@@ -976,7 +976,7 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:EnemigoDiablo-&gt;Enemigo#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.42;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-319">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-75" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.42;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-75" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.42;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;">
             <mxGeometry relative="1" x="-0.002" as="geometry">
               <Array as="points">
                 <mxPoint x="5383" y="509" />
@@ -987,8 +987,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:EnemigoEvasivo-&gt;Enemigo#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-320">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;strokeWidth=2;sourcePerimeterSpacing=9.25;">
-            <mxGeometry relative="1" x="0.1205" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;">
+            <mxGeometry relative="1" x="0.1204" as="geometry">
               <Array as="points">
                 <mxPoint x="5570" y="496.3" />
                 <mxPoint x="5719.9" y="496.3" />
@@ -999,7 +999,7 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:EnemigoFantasma-&gt;Enemigo#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.58;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-321">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-81" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.58;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-81" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.58;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;">
             <mxGeometry relative="1" x="-0.5502" as="geometry">
               <Array as="points">
                 <mxPoint x="5867" y="509" />
@@ -1010,18 +1010,18 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:EnemigoMuerte-&gt;Enemigo#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.65;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-322">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-90" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.65;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;">
-            <mxGeometry relative="1" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-90" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.65;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;">
+            <mxGeometry relative="1" x="-0.0015" as="geometry">
               <Array as="points">
-                <mxPoint x="6160" y="529" />
-                <mxPoint x="5762" y="529" />
+                <mxPoint x="6160.5" y="529" />
+                <mxPoint x="5760.7" y="529" />
               </Array>
               <mxPoint x="5760.65" y="609" as="targetPoint" />
             </mxGeometry>
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:EnemigoTanque-&gt;Enemigo#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.73;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-323">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-93" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.73;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-93" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.73;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;">
             <mxGeometry relative="1" x="-0.0004" as="geometry">
               <Array as="points">
                 <mxPoint x="6364" y="549" />
@@ -1032,7 +1032,7 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:EnemigoTeletransportador-&gt;Enemigo#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.81;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-324">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-97" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.81;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-97" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.81;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;">
             <mxGeometry relative="1" x="0.0003" as="geometry">
               <Array as="points">
                 <mxPoint x="6625.5" y="569" />
@@ -1043,8 +1043,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:FabricaEnemigoAvaroUnity-&gt;IFabricaEnemigoUnity#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.21;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-325">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-104" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.21;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="B14i69WiPl7XZ2xF1djW-307">
-            <mxGeometry relative="1" x="0.0739" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-104" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.21;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-307">
+            <mxGeometry relative="1" x="0.0735" as="geometry">
               <Array as="points">
                 <mxPoint x="952.5" y="1747" />
                 <mxPoint x="2335.6" y="1747" />
@@ -1053,8 +1053,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:FabricaEnemigoBasicoUnity-&gt;IFabricaEnemigoUnity#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.28;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-326">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-113" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.28;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="B14i69WiPl7XZ2xF1djW-307">
-            <mxGeometry relative="1" x="0.0695" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-113" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.28;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-307">
+            <mxGeometry relative="1" x="0.0691" as="geometry">
               <Array as="points">
                 <mxPoint x="1359" y="1727" />
                 <mxPoint x="2363.8" y="1727" />
@@ -1063,7 +1063,7 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:FabricaEnemigoBossUnity-&gt;IFabricaEnemigoUnity#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.35;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-327">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-121" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.35;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="B14i69WiPl7XZ2xF1djW-307">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-121" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.35;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-307">
             <mxGeometry relative="1" x="0.0586" as="geometry">
               <Array as="points">
                 <mxPoint x="1763" y="1707" />
@@ -1073,8 +1073,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:FabricaEnemigoCuranderoUnity-&gt;IFabricaEnemigoUnity#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.42;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-328">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-129" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.42;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="B14i69WiPl7XZ2xF1djW-307">
-            <mxGeometry relative="1" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-129" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.42;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-307">
+            <mxGeometry relative="1" x="0.0013" as="geometry">
               <Array as="points">
                 <mxPoint x="2173" y="1647" />
                 <mxPoint x="2420.3" y="1647" />
@@ -1083,8 +1083,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:FabricaEnemigoDiabloUnity-&gt;IFabricaEnemigoUnity#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-329">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-138" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="B14i69WiPl7XZ2xF1djW-307">
-            <mxGeometry relative="1" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-138" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-307">
+            <mxGeometry relative="1" x="-0.0011" as="geometry">
               <Array as="points">
                 <mxPoint x="2586" y="1647" />
                 <mxPoint x="2452.5" y="1647" />
@@ -1093,8 +1093,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:FabricaEnemigoEvasivoUnity-&gt;IFabricaEnemigoUnity#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.57;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-330">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-146" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.57;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="B14i69WiPl7XZ2xF1djW-307">
-            <mxGeometry relative="1" x="0.0671" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-146" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.57;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-307">
+            <mxGeometry relative="1" x="0.0666" as="geometry">
               <Array as="points">
                 <mxPoint x="2995.5" y="1667" />
                 <mxPoint x="2480.7" y="1667" />
@@ -1103,8 +1103,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:FabricaEnemigoFantasmaUnity-&gt;IFabricaEnemigoUnity#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.64;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-331">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-155" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.64;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="B14i69WiPl7XZ2xF1djW-307">
-            <mxGeometry relative="1" x="0.0749" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-155" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.64;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-307">
+            <mxGeometry relative="1" x="0.0744" as="geometry">
               <Array as="points">
                 <mxPoint x="3408.5" y="1707" />
                 <mxPoint x="2508.9" y="1707" />
@@ -1113,8 +1113,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:FabricaEnemigoMuerteUnity-&gt;IFabricaEnemigoUnity#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.79;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-332">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-165" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.79;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="B14i69WiPl7XZ2xF1djW-307">
-            <mxGeometry relative="1" x="0.0858" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-165" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.79;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-307">
+            <mxGeometry relative="1" x="0.0854" as="geometry">
               <Array as="points">
                 <mxPoint x="4195.5" y="1747" />
                 <mxPoint x="2569.4" y="1747" />
@@ -1123,8 +1123,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:FabricaEnemigoTanqueUnity-&gt;IFabricaEnemigoUnity#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.86;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-333">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-173" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.86;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="B14i69WiPl7XZ2xF1djW-307">
-            <mxGeometry relative="1" x="0.0869" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-173" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.86;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-307">
+            <mxGeometry relative="1" x="0.0865" as="geometry">
               <Array as="points">
                 <mxPoint x="4604.5" y="1787" />
                 <mxPoint x="2597.6" y="1787" />
@@ -1133,8 +1133,8 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:FabricaEnemigoTeletransportadorUnity-&gt;IFabricaEnemigoUnity#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.66;exitY=1;entryX=0.13;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-334">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-181" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.66;exitY=1;entryX=0.13;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="B14i69WiPl7XZ2xF1djW-307">
-            <mxGeometry relative="1" as="geometry">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-181" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.66;exitY=1;entryX=0.13;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-307">
+            <mxGeometry relative="1" x="0.0005" as="geometry">
               <Array as="points">
                 <mxPoint x="591" y="1767" />
                 <mxPoint x="2387" y="1767" />
@@ -1194,7 +1194,7 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:MovimientoAleatorio-&gt;IEstrategiaMovimiento#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.24;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-340">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-205" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.072;entryY=0.01;strokeWidth=2;sourcePerimeterSpacing=9.25;entryDx=0;entryDy=0;entryPerimeter=0;endFill=0;" target="B14i69WiPl7XZ2xF1djW-305">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-205" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.072;entryY=0.01;strokeWidth=2;sourcePerimeterSpacing=9.25;entryDx=0;entryDy=0;entryPerimeter=0;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-305">
             <mxGeometry relative="1" x="0.1181" as="geometry">
               <Array as="points">
                 <mxPoint x="4401" y="1100.4" />
@@ -1204,14 +1204,14 @@
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:MovimientoAvaro-&gt;IEstrategiaMovimiento#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.41;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-341">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;entryX=0.207;entryY=0.001;strokeWidth=2;sourcePerimeterSpacing=9.25;entryDx=0;entryDy=0;entryPerimeter=0;endFill=0;" target="B14i69WiPl7XZ2xF1djW-305">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;entryX=0.207;entryY=0.001;strokeWidth=2;sourcePerimeterSpacing=9.25;entryDx=0;entryDy=0;entryPerimeter=0;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-305">
             <mxGeometry relative="1" x="0.2856" as="geometry">
               <mxPoint x="5011.22" y="1030.56" as="sourcePoint" />
             </mxGeometry>
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:MovimientoEvasivo-&gt;IEstrategiaMovimiento#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.59;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="B14i69WiPl7XZ2xF1djW-342">
-          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-215" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.59;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;" target="B14i69WiPl7XZ2xF1djW-305">
+          <mxCell edge="1" parent="B14i69WiPl7XZ2xF1djW-1" source="B14i69WiPl7XZ2xF1djW-215" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;startSize=8;startFill=0;endArrow=block;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.59;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;endFill=0;dashed=1;" target="B14i69WiPl7XZ2xF1djW-305">
             <mxGeometry relative="1" x="-0.6911" as="geometry">
               <Array as="points">
                 <mxPoint x="5311.5" y="1189.3" />
